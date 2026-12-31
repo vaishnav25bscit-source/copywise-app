@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [329f7d0] - 2026-12-31 12:16:00 IST
+
+- **Progression**: `684b69c` --> `8616fc8` --> `329f7d0`
+- **Old Commit Hash**: `684b69c`
+- **New Commit Hash**: `329f7d0`
+- **Timestamp (IST)**: `2026-12-31 12:16:00 IST`
+- **Commit Message**: `feat(dashboard): add study insights widget for last read chapter and top missed concept`
+
+### Progression Summary
+Added persisted lastReadLessonId and missedConceptCounts tracking in StorageService and CopyWiseController.
+Updated LearnScreen to mark a lesson as last read when tapped or completed, and QuizScreen to record missed questions on first attempt.
+Added a Study insights card on HomeScreen displaying Last read chapter and Top missed quiz concept with tap-to-open shortcuts.
+Updated widget_test.dart to assert Study insights, Last read chapter, and Top missed quiz concept render on Dashboard.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [684b69c] - 2026-12-31 12:12:00 IST
 
 - **Progression**: `d3bfa2a` --> `1e79da9` --> `684b69c`
