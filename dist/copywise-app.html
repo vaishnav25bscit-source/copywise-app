@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CopyWise — Offline App Preview</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef0f6;
+      --text: #141824;
+      --muted: #5c657a;
+      --border: #dde2ee;
+      --primary: #3b5bdb;
+      --primary-soft: #e6ebff;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --font-scale: 1;
+    }
+    [data-theme="dark"] {
+      --bg: #0e1117;
+      --surface: #161b26;
+      --surface-2: #1f2636;
+      --text: #f3f5fa;
+      --muted: #9aa4ba;
+      --border: #2a3347;
+      --primary: #748ffc;
+      --primary-soft: #222e54;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: calc(15px * var(--font-scale));
+      line-height: 1.48;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .phone {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+    }
+    header {
+      padding: 14px 16px 10px;
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar { display: flex; align-items: center; gap: 6px; }
+    .brand { font-size: 1.45em; font-weight: 800; flex: 1; margin: 0; }
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .search-box {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.95em;
+    }
+    main { flex: 1; padding: 14px 16px 90px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .hero {
+      background: linear-gradient(135deg, #3b5bdb, #5f3dc4);
+      color: #fff;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 12px;
+    }
+    .hero h2 { margin: 4px 0 8px; font-size: 1.25em; }
+    .hero small { opacity: 0.85; font-weight: 700; letter-spacing: 0.6px; }
+    .row { display: flex; align-items: center; gap: 10px; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .avatar {
+      width: 46px; height: 46px; border-radius: 999px;
+      background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; font-weight: 800; font-size: 1.05em;
+      flex-shrink: 0;
+    }
+    .progress {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: var(--surface-2); overflow: hidden; margin: 8px 0 6px;
+    }
+    .progress > div { height: 100%; background: var(--primary); transition: width .25s; }
+    .stat-val { font-size: 1.35em; font-weight: 800; margin: 6px 0 2px; }
+    .muted { color: var(--muted); font-size: 0.88em; }
+    .btn {
+      border: none; border-radius: 12px; padding: 9px 12px;
+      font-weight: 700; cursor: pointer; font-size: 0.9em;
+      background: var(--primary); color: #fff;
+    }
+    .btn.tonal { background: var(--primary-soft); color: var(--primary); }
+    .btn.outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn.white { background: #fff; color: #3b5bdb; }
+    .btn.danger { background: var(--danger); color: #fff; }
+    .chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 5px 11px; border-radius: 999px; font-size: 0.82em;
+      cursor: pointer; white-space: nowrap; font-weight: 600;
+    }
+    .chip.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.72em; font-weight: 800; margin-right: 6px;
+    }
+    .badge.safe { background: rgba(16,185,129,.16); color: #059669; }
+    .badge.check { background: rgba(245,158,11,.18); color: #b45309; }
+    .badge.perm { background: rgba(239,68,68,.16); color: #dc2626; }
+    .term {
+      color: var(--primary); font-weight: 700;
+      text-decoration: underline; cursor: pointer;
+    }
+    nav {
+      position: fixed; bottom: 0; width: 100%; max-width: 460px;
+      background: var(--surface); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+    }
+    nav button {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 2px; font-size: 0.72em; font-weight: 700;
+      cursor: pointer; border-radius: 10px;
+    }
+    nav button.active { color: var(--primary); background: var(--primary-soft); }
+    nav button span { display: block; font-size: 1.3em; margin-bottom: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8em; }
+    th, td { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--primary); font-weight: 800; }
+    .opt {
+      width: 100%; text-align: left; margin-bottom: 8px; padding: 10px 12px;
+      border-radius: 12px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); cursor: pointer;
+    }
+    .opt.correct { border-color: var(--success); background: rgba(16,185,129,.12); }
+    .opt.wrong { border-color: var(--danger); background: rgba(239,68,68,.12); }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,.5);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px; z-index: 50;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 430px; max-height: 85vh; overflow-y: auto;
+      background: var(--surface); border-radius: 20px; padding: 18px;
+      border: 1px solid var(--border);
+    }
+    .field { width: 100%; padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); margin: 4px 0 10px; }
+    .disclaimer { text-align: center; color: var(--muted); font-size: 0.8em; margin-top: 10px; }
+    .toast {
+      position: fixed; bottom: 72px; left: 50%; transform: translateX(-50%);
+      background: #141824; color: #fff; padding: 8px 14px; border-radius: 999px;
+      font-size: 0.85em; display: none; z-index: 60;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header>
+      <div class="topbar">
+        <h1 class="brand">CopyWise</h1>
+        <button class="icon-btn" title="Toggle light/dark" onclick="toggleTheme()">🌓</button>
+        <button class="icon-btn" title="Settings & Login" onclick="openSettings()">⚙️</button>
+      </div>
+      <input id="searchInput" class="search-box" placeholder="Search lessons, examples, or bookmarks..." oninput="onSearch(this.value)" />
+    </header>
+    <main id="content"></main>
+    <nav>
+      <button onclick="setTab('dashboard')" id="nav-dashboard" class="active"><span>📊</span>Dashboard</button>
+      <button onclick="setTab('learn')" id="nav-learn"><span>🎓</span>Learn</button>
+      <button onclick="setTab('quiz')" id="nav-quiz"><span>❓</span>Quiz</button>
+      <button onclick="setTab('reference')" id="nav-reference"><span>📚</span>Reference</button>
+      <button onclick="setTab('bookmarks')" id="nav-bookmarks"><span>🔖</span>Bookmarks</button>
+    </nav>
+  </div>
+
+  <div id="modalBg" class="modal-bg" onclick="if(event.target===this) closeModal()">
+    <div id="modalBody" class="modal"></div>
+  </div>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const GLOSSARY = {
+      'copyright': 'A legal right giving creators control over copying, sharing, and adapting original works.',
+      'originality': 'Created independently with a spark of creativity — not copied word-for-word.',
+      'fixation': 'Saving an idea in lasting form (notebook, slide deck, image, video, or code file).',
+      'exclusive rights': "The creator's sole control over copying, sharing, adapting, displaying, or performing.",
+      'moral rights': 'Protects being credited as author (attribution) and preventing harmful edits.',
+      'attribution': 'Giving clear credit to creator, title, source URL, and license.',
+      'fair use': 'Limited exception allowing brief quoting/use for study, critique, or research.',
+      'public domain': 'Works with no active copyright restriction — freely reusable.',
+      'creative commons': 'Free standard licenses (CC0, CC BY, etc.) explaining reuse terms.',
+      'cc0': 'No Rights Reserved — free to copy, edit, and share commercially without asking.',
+      'cc by': 'Attribution license — free to reuse/edit if you credit the creator.'
+    };
+
+    const LESSONS = [
+      { id: 'copyright-basics', cat: 'Copyright', time: '3 min', title: 'Copyright Basics: Idea vs Expression', summary: 'What copyright protects, why ideas are free, and automatic protection for student work.', body: 'Copyright protects original expression (essays, code, slides, photos) — never raw ideas. In most countries, student work gets automatic protection the moment fixation happens (saving a file or writing it down).' },
+      { id: 'originality', cat: 'Copyright', time: '2 min', title: 'Originality in Student Work', summary: 'Independent creation with a spark of creativity.', body: 'College example: Two classmates writing separate sorting-algorithm reports each hold copyright if originality is present. Copying a textbook verbatim is not protected.' },
+      { id: 'fixation', cat: 'Copyright', time: '2 min', title: 'Fixation: Ideas Must Be Saved', summary: 'Protection begins only once recorded in lasting form.', body: 'Pitching an idea aloud is not protected yet. Once you type a doc, sketch UI, or save code, fixation is complete and copyright begins.' },
+      { id: 'exclusive-rights', cat: 'Copyright', time: '2 min', title: 'Exclusive Rights of Creators', summary: 'Control over copying, sharing, and remixing.', body: 'Your original tech-fest poster is protected by exclusive rights. Other clubs should ask before printing or remixing it.' },
+      { id: 'moral-rights', cat: 'Copyright', time: '2 min', title: 'Moral Rights & Proper Credit', summary: 'Right to attribution and integrity.', body: 'Moral rights keep your name attached to your college magazine poem and protect against harmful distortion.' },
+      { id: 'cc-guide', cat: 'Licensing', time: '3 min', title: 'Public Domain & Creative Commons Guide', summary: 'Public Domain, CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-ND.', body: 'Public Domain and CC0 are free to reuse. CC BY requires attribution. Creative Commons also offers SA (ShareAlike), NC (NonCommercial), and ND (NoDerivatives).' },
+      { id: 'fair-use', cat: 'Fair Use', time: '2 min', title: 'Educational Fair Use for Assignments & Study', summary: '4 quick factors: purpose, nature, amount, market effect.', body: 'Fair use lets students quote brief excerpts for non-profit study or critique. Always keep excerpts small, add attribution, and avoid hurting the original market.' }
+    ];
+
+    const EXAMPLES = [
+      { id: 'e1', status: 'SAFE', type: 'Code', title: 'Your Own Lab Algorithm', text: 'Code you wrote independently for a data structures lab. Protected automatically once saved.' },
+      { id: 'e2', status: 'CHECK LICENSE', type: 'Code', title: 'MIT-Licensed Code Helper', text: 'Keep the original copyright notice and MIT license text in your project.' },
+      { id: 'e3', status: 'NEEDS PERMISSION', type: 'Code', title: 'Private Classmate Repo', text: 'No license file means all rights reserved by default. Ask before copying.' },
+      { id: 'e4', status: 'SAFE', type: 'Slides', title: 'CC0 Presentation Background', text: 'Free to copy, edit, and present without restriction.' },
+      { id: 'e5', status: 'CHECK LICENSE', type: 'Slides', title: 'CC BY Chart in Slides', text: 'Add creator name, title, source link, and CC BY 4.0 license on the slide.' },
+      { id: 'e6', status: 'NEEDS PERMISSION', type: 'Slides', title: 'Full Textbook Slide Pack', text: 'Do not redistribute commercial slide decks publicly without permission.' },
+      { id: 'e7', status: 'SAFE', type: 'Image', title: 'Original Campus Photo You Took', text: 'You own the copyright to your own photo (respect privacy).' },
+      { id: 'e8', status: 'NEEDS PERMISSION', type: 'Image', title: 'Watermarked Stock Image', text: 'Never strip watermarks. Buy a license or use CC0/CC BY images.' },
+      { id: 'e9', status: 'CHECK LICENSE', type: 'AI Draft', title: 'AI-Drafted Study Outline', text: 'Rewrite in your own words and disclose AI use per college policy.' },
+      { id: 'e10', status: 'NEEDS PERMISSION', type: 'AI Draft', title: 'AI Copy of Living Artist', text: 'Avoid mimicking protected characters or posters for public events.' }
+    ];
+
+    const QUIZ = [
+      { id: 'q1', type: 'MCQ', q: 'Which syntax creates a fillable variable in CopyWise?', opts: ['[name]', '{{name}}', '<name>', '$name'], ans: 1, exp: 'Double curly braces like {{name}} are detected automatically.' },
+      { id: 'q2', type: 'MCQ', q: 'Where are CopyWise profile, lessons, examples, and quiz stored?', opts: ['Public cloud', 'Locally in JSON only', 'Email drafts', 'RAM only'], ans: 1, exp: 'CopyWise is offline-first and requires zero APIs.' },
+      { id: 'q3', type: 'MCQ', q: 'Why add proper attribution when reusing work?', opts: ['Make text longer', 'Credit creator & copyright ethics', 'Hide source', 'Never needed'], ans: 1, exp: 'Attribution credits creators and avoids plagiarism.' },
+      { id: 'q4', type: 'SCENARIO', q: 'Scenario: Using a CC BY 4.0 diagram in college slides — what must you do?', opts: ['Nothing', 'Credit creator, title, source & CC BY 4.0', 'Remove watermark', 'Wait 10 years'], ans: 1, exp: 'CC BY allows reuse with proper credit.' },
+      { id: 'q5', type: 'SCENARIO', q: 'Scenario: A GitHub repo has no license file. Can you copy it?', opts: ['Yes, always free', 'No — ask permission first', 'Yes if renamed', 'Yes if submitted first'], ans: 1, exp: 'No license means all rights reserved by default.' }
+    ];
+
+    const CHECKLIST = [
+      ['Attributes', 'c1', 'Creator name, title, and year are credited.'],
+      ['Attributes', 'c2', 'Edits/crops to reused work are clearly noted.'],
+      ['Licenses', 'c3', 'License verified (Public Domain, CC0, CC BY, MIT, Fair Use).'],
+      ['Source Links', 'c4', 'Working source URLs saved for every asset.'],
+      ['Permissions', 'c5', 'Permission obtained for unlicensed/copyrighted material.']
+    ];
+
+    const STORAGE_KEY = 'copywise_html_preview_v1';
+    let state = Object.assign({
+      tab: 'dashboard',
+      theme: 'light',
+      fontScale: 1,
+      search: '',
+      lessonTopic: 'All',
+      statusTag: 'All',
+      quizFilter: 'All',
+      reviewMissed: false,
+      userName: 'CopyWise Learner',
+      bookmarks: [],
+      completed: [],
+      lastRead: null,
+      checked: [],
+      quizAnswers: {},
+      missedCounts: {},
+      bestScore: 0,
+      attempts: 0,
+      totalScore: 0,
+      streak: 0,
+      lastStudy: ''
+    }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+    function applyPrefs() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.documentElement.style.setProperty('--font-scale', state.fontScale);
+    }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; save(); applyPrefs(); }
+    function setTab(t) {
+      state.tab = t; save();
+      document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.id === 'nav-' + t));
+      render();
+    }
+    function onSearch(v) {
+      state.search = v;
+      if (state.tab === 'dashboard' && v.trim()) setTab('reference');
+      else render();
+    }
+    function highlightTerms(text) {
+      let out = text;
+      const keys = Object.keys(GLOSSARY).sort((a,b) => b.length - a.length);
+      keys.forEach(k => {
+        const re = new RegExp(`\\b(${k})\\b`, 'gi');
+        out = out.replace(re, m => `<span class="term" onclick="openGlossary('${k}')">${m}</span>`);
+      });
+      return out;
+    }
+    function openGlossary(key) {
+      openModal(`<h3>${key.toUpperCase()}</h3><p>${GLOSSARY[key]}</p><p class="muted">Educational use only, not legal advice.</p><button class="btn" onclick="closeModal()">Got it</button>`);
+    }
+    function openModal(html) { document.getElementById('modalBody').innerHTML = html; document.getElementById('modalBg').classList.add('open'); }
+    function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+    function bumpStreak() {
+      const today = new Date().toISOString().slice(0,10);
+      if (state.lastStudy !== today) { state.streak += 1; state.lastStudy = today; }
+    }
+    function initials(name) {
+      return (name || 'CW').split(/\s+/).slice(0,2).map(p => p[0]||'').join('').toUpperCase() || 'CW';
+    }
+
+    function openChecklist() {
+      const done = state.checked.length;
+      const itemsHtml = CHECKLIST.map(([g, id, label]) => `
+        <label style="display:flex;gap:8px;margin:8px 0;align-items:flex-start;">
+          <input type="checkbox" ${state.checked.includes(id)?'checked':''} onchange="toggleCheck('${id}')" />
+          <span><b>${g}:</b> ${label}</span>
+        </label>`).join('');
+      openModal(`<h3>Pre-submission checklist (${done}/${CHECKLIST.length})</h3>
+        <div class="progress"><div style="width:${(done/CHECKLIST.length)*100}%"></div></div>
+        ${itemsHtml}
+        <p class="muted">Educational use only, not legal advice.</p>
+        <div class="row"><button class="btn outline" onclick="state.checked=[];save();openChecklist()">Reset</button><button class="btn" onclick="closeModal()">Done</button></div>`);
+    }
+    function toggleCheck(id) {
+      state.checked = state.checked.includes(id) ? state.checked.filter(x=>x!==id) : [...state.checked, id];
+      save(); openChecklist();
+    }
+
+    function openCreditTool() {
+      openModal(`<h3>Citation & Credit Line Formatter</h3>
+        <select id="crType" class="field" onchange="updateCredit()"><option>Article</option><option>Image</option><option>Dataset</option><option>Code snippet</option></select>
+        <input id="crTitle" class="field" placeholder="Title / asset name" oninput="updateCredit()" />
+        <input id="crAuthor" class="field" placeholder="Author / creator" oninput="updateCredit()" />
+        <input id="crLic" class="field" value="CC BY 4.0" placeholder="License" oninput="updateCredit()" />
+        <input id="crUrl" class="field" placeholder="Source URL" oninput="updateCredit()" />
+        <div class="card"><div class="muted">Formatted credit line</div><div id="crOut" style="font-weight:600;margin-top:4px;"></div></div>
+        <div class="row"><button class="btn" onclick="navigator.clipboard?.writeText(document.getElementById('crOut').textContent);toast('Copied credit line!')">Copy</button><button class="btn outline" onclick="closeModal()">Close</button></div>`);
+      updateCredit();
+    }
+    function updateCredit() {
+      const t = document.getElementById('crType').value;
+      const title = document.getElementById('crTitle').value || 'Untitled';
+      const author = document.getElementById('crAuthor').value || 'Unknown';
+      const lic = document.getElementById('crLic').value;
+      const url = document.getElementById('crUrl').value;
+      document.getElementById('crOut').textContent = `${t}: "${title}" by ${author}. ${lic ? 'License: '+lic+'. ' : ''}${url ? 'Source: '+url : ''}`;
+    }
+
+    function openSettings() {
+      openModal(`<h3>Settings & Local Account</h3>
+        <label class="muted">Student / Profile Name</label>
+        <input id="profName" class="field" value="${state.userName}" />
+        <button class="btn tonal" onclick="state.userName=document.getElementById('profName').value||'CopyWise Learner';save();render();toast('Profile saved!')">Save name</button>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+        <label class="muted">Text size: ${Math.round(state.fontScale*100)}%</label>
+        <input type="range" min="0.85" max="1.35" step="0.05" value="${state.fontScale}" style="width:100%" oninput="state.fontScale=+this.value;save();applyPrefs()" />
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+        <div class="row" style="flex-wrap:wrap;">
+          <button class="btn tonal" onclick="navigator.clipboard?.writeText(JSON.stringify(state,null,2));toast('JSON backup copied!')">Export JSON</button>
+          <button class="btn danger" onclick="if(confirm('Reset progress for ${state.userName}?')){state.completed=[];state.bookmarks=[];state.checked=[];state.quizAnswers={};state.missedCounts={};state.bestScore=0;state.attempts=0;state.totalScore=0;state.streak=0;save();render();closeModal();toast('Progress reset');}">Reset progress</button>
+          <button class="btn outline" onclick="closeModal()">Close</button>
+        </div>
+        <p class="disclaimer">Educational use only, not legal advice.</p>`);
+    }
+
+    function render() {
+      const el = document.getElementById('content');
+      const q = state.search.trim().toLowerCase();
+      const prog = Math.round(((state.completed.length + (state.attempts > 0 ? 1 : 0)) / (LESSONS.length + 1)) * 100);
+      const avg = state.attempts ? Math.round((state.totalScore / (state.attempts * QUIZ.length)) * 100) : 0;
+
+      if (state.tab === 'dashboard') {
+        const lastLesson = LESSONS.find(l => l.id === state.lastRead);
+        const topMissedId = Object.entries(state.missedCounts).sort((a,b)=>b[1]-a[1])[0]?.[0];
+        const topMissed = QUIZ.find(x => x.id === topMissedId);
+        el.innerHTML = `
+          <div class="card">
+            <div class="row">
+              <div class="avatar">${initials(state.userName)}</div>
+              <div style="flex:1"><div class="muted">Welcome back,</div><div style="font-weight:800;font-size:1.1em">${state.userName}</div></div>
+              <div style="color:var(--primary);font-weight:800">${prog}%</div>
+            </div>
+            <div style="margin-top:10px;font-weight:700;font-size:0.9em">Copyright course progress</div>
+            <div class="progress"><div style="width:${prog}%"></div></div>
+            <div class="muted">${state.completed.length} of ${LESSONS.length} lessons completed • Quiz: ${state.attempts?'Done':'Not started'}</div>
+          </div>
+          <div class="hero"><small>READY TO COPY</small><h2>Save once. Learn & cite right.</h2>
+            <button class="btn white" onclick="setTab('learn')">Resume lesson</button>
+            <button class="btn white" style="margin-left:6px" onclick="setTab('quiz')">Quick 5-Q quiz</button>
+          </div>
+          <div class="grid2">
+            <div class="card"><div class="muted">Chapters completed</div><div class="stat-val">${state.completed.length}/${LESSONS.length}</div></div>
+            <div class="card"><div class="muted">Avg quiz score</div><div class="stat-val">${state.attempts?avg+'%':'—'}</div></div>
+            <div class="card"><div class="muted">Daily study streak</div><div class="stat-val">${state.streak}d</div></div>
+            <div class="card"><div class="muted">Saved bookmarks</div><div class="stat-val">${state.bookmarks.length}</div></div>
+          </div>
+          <div class="grid2">
+            <button class="btn outline" onclick="openChecklist()">☑️ Checklist</button>
+            <button class="btn outline" onclick="openCreditTool()">❝ Citation help</button>
+          </div>
+          <div class="card">
+            <b>Study insights</b>
+            <div class="muted" style="margin-top:6px">📖 Last read: <b>${lastLesson ? lastLesson.title : 'Tap a lesson in Learn'}</b></div>
+            <div class="muted" style="margin-top:4px">💡 Top missed: <b>${topMissed ? topMissed.q : 'None yet — try the quiz!'}</b></div>
+          </div>
+          <p class="disclaimer">Educational use only, not legal advice.</p>`;
+      } else if (state.tab === 'learn') {
+        const topics = ['All', ...new Set(LESSONS.map(l => l.cat))];
+        const items = LESSONS.filter(l => (state.lessonTopic==='All' || l.cat===state.lessonTopic) && (!q || (l.title+l.body+l.cat).toLowerCase().includes(q)));
+        el.innerHTML = `<div class="chips">${topics.map(t => `<button class="chip ${state.lessonTopic===t?'active':''}" onclick="state.lessonTopic='${t}';render()">${t}</button>`).join('')}</div>
+          <div class="muted" style="margin-bottom:8px">${items.length} lessons (tap underlined terms for definitions)</div>` +
+          items.map(l => {
+            const bm = state.bookmarks.includes(l.id), done = state.completed.includes(l.id);
+            return `<div class="card" onclick="state.lastRead='${l.id}';save()">
+              <div class="between"><b>${l.title}</b><button class="icon-btn" onclick="event.stopPropagation();state.bookmarks=state.bookmarks.includes('${l.id}')?state.bookmarks.filter(x=>x!=='${l.id}'):[...state.bookmarks,'${l.id}'];save();render()">${bm?'🔖':'📑'}</button></div>
+              <div class="muted">${l.cat} • ${l.time} read</div>
+              <p>${highlightTerms(l.body)}</p>
+              <button class="chip ${done?'active':''}" onclick="event.stopPropagation();state.completed=state.completed.includes('${l.id}')?state.completed.filter(x=>x!=='${l.id}'):[...state.completed,'${l.id}'];state.lastRead='${l.id}';bumpStreak();save();render()">${done?'✅ Completed':'Mark complete'}</button>
+            </div>`;
+          }).join('');
+      } else if (state.tab === 'quiz') {
+        const score = QUIZ.filter(x => state.quizAnswers[x.id] === x.ans).length;
+        const missed = QUIZ.filter(x => state.quizAnswers[x.id] !== undefined && state.quizAnswers[x.id] !== x.ans).length;
+        const items = QUIZ.filter(x => {
+          if (state.quizFilter !== 'All' && x.type !== state.quizFilter.toUpperCase()) return false;
+          if (state.reviewMissed && !(state.quizAnswers[x.id] !== undefined && state.quizAnswers[x.id] !== x.ans)) return false;
+          return true;
+        });
+        el.innerHTML = `<div class="card">
+          <div class="between"><b>Score: ${score}/${QUIZ.length}</b><button class="btn outline" onclick="state.quizAnswers={};state.reviewMissed=false;save();render()">Reset</button></div>
+          <div class="muted">Best: ${state.bestScore}/${QUIZ.length} • Missed: ${missed}</div>
+          <div class="chips" style="margin-top:8px">
+            ${['All','MCQ','Scenario'].map(t=>`<button class="chip ${state.quizFilter===t?'active':''}" onclick="state.quizFilter='${t}';render()">${t}</button>`).join('')}
+            <button class="chip ${state.reviewMissed?'active':''}" onclick="state.reviewMissed=!state.reviewMissed;render()">Review missed (${missed})</button>
+          </div>
+        </div>` + items.map((x, idx) => {
+          const sel = state.quizAnswers[x.id];
+          return `<div class="card"><div class="badge ${x.type==='SCENARIO'?'check':'safe'}">${x.type}</div><div style="font-weight:700;margin:6px 0 10px">${x.q}</div>
+            ${x.opts.map((o,i)=>`<button class="opt ${sel!==undefined?(i===x.ans?'correct':i===sel?'wrong':''):''}" onclick="answerQuiz('${x.id}',${i})">${o}</button>`).join('')}
+            ${sel!==undefined?`<div class="muted">💡 ${x.exp}</div>`:''}</div>`;
+        }).join('');
+      } else if (state.tab === 'reference') {
+        const items = EXAMPLES.filter(e => (state.statusTag==='All' || e.status===state.statusTag) && (!q || (e.title+e.text+e.type).toLowerCase().includes(q)));
+        el.innerHTML = `<div class="chips">${['All','SAFE','CHECK LICENSE','NEEDS PERMISSION'].map(t=>`<button class="chip ${state.statusTag===t?'active':''}" onclick="state.statusTag='${t}';render()">${t}</button>`).join('')}</div>
+          <div class="card"><b>All Rights vs CC BY vs Public Domain</b>
+            <table><tr><th>Right</th><th>All Rights</th><th>CC BY</th><th>Public Domain</th></tr>
+              <tr><td>Copy/Share</td><td>Ask</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td>Remix</td><td>Ask</td><td>Yes</td><td>Yes</td></tr>
+              <tr><td>Credit</td><td>Yes</td><td>Required</td><td>Good habit</td></tr>
+            </table>
+          </div>
+          <div class="card"><b>Citation vs Permission</b>
+            <table><tr><th>Aspect</th><th>Citation</th><th>Permission</th></tr>
+              <tr><td>Purpose</td><td>Credits source</td><td>Legal right</td></tr>
+              <tr><td>Prevents</td><td>Plagiarism</td><td>Infringement</td></tr>
+            </table>
+          </div>` + items.map(e => `<div class="card">
+            <span class="badge ${e.status==='SAFE'?'safe':e.status==='CHECK LICENSE'?'check':'perm'}">${e.status}</span>
+            <span class="muted">${e.type}</span>
+            <div style="font-weight:700;margin:6px 0 4px">${e.title}</div>
+            <div class="muted">${e.text}</div>
+          </div>`).join('');
+      } else {
+        const saved = LESSONS.filter(l => state.bookmarks.includes(l.id));
+        el.innerHTML = saved.length
+          ? saved.map(l => `<div class="card"><div class="between"><b>${l.title}</b><button class="icon-btn" onclick="state.bookmarks=state.bookmarks.filter(x=>x!=='${l.id}');save();render()">✕</button></div><div class="muted">${l.summary}</div></div>`).join('')
+          : `<div class="card" style="text-align:center"><b>No bookmarks yet</b><p class="muted">Bookmark any lesson in the Learn tab.</p><button class="btn" onclick="setTab('learn')">Browse lessons</button></div>`;
+      }
+    }
+
+    function answerQuiz(id, optIdx) {
+      const qObj = QUIZ.find(x => x.id === id);
+      if (state.quizAnswers[id] === undefined && optIdx !== qObj.ans) {
+        state.missedCounts[id] = (state.missedCounts[id] || 0) + 1;
+      }
+      state.quizAnswers[id] = optIdx;
+      if (Object.keys(state.quizAnswers).length === QUIZ.length) {
+        const sc = QUIZ.filter(x => state.quizAnswers[x.id] === x.ans).length;
+        state.attempts += 1; state.totalScore += sc;
+        if (sc > state.bestScore) state.bestScore = sc;
+        bumpStreak();
+      }
+      save(); render();
+    }
+
+    applyPrefs();
+    render();
+  </script>
+</body>
+</html>
