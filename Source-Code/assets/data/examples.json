@@ -1,0 +1,50 @@
+[
+  {
+    "id": "seed-follow-up",
+    "title": "Quick Follow-Up Email",
+    "content": "Hi {{name}},\n\nJust following up on {{topic}}. Let me know if you need anything else from my side.\n\nBest regards,\n{{sender}}",
+    "category": "email",
+    "isPinned": true,
+    "copyCount": 6
+  },
+  {
+    "id": "seed-git-commit",
+    "title": "Git Conventional Commit",
+    "content": "git add .\ngit commit -m \"{{type}}({{scope}}): {{summary}}\"\ngit push origin main",
+    "category": "code",
+    "isPinned": true,
+    "copyCount": 9
+  },
+  {
+    "id": "seed-bio-intro",
+    "title": "Short Networking Intro",
+    "content": "Hi! I'm {{name}}, a developer focused on building clean, offline-first mobile apps with Flutter.",
+    "category": "social",
+    "isPinned": false,
+    "copyCount": 2
+  },
+  {
+    "id": "seed-prompt-review",
+    "title": "Code Review Prompt",
+    "content": "Review this {{language}} snippet for edge cases, readability, and performance. Suggest concise improvements:\n\n{{code}}",
+    "category": "prompts",
+    "isPinned": true,
+    "copyCount": 4
+  },
+  {
+    "id": "seed-shipping",
+    "title": "Delivery Address Template",
+    "content": "{{recipient}}\n{{street}}\n{{city}}, {{postal_code}}\nPhone: {{phone}}",
+    "category": "address",
+    "isPinned": false,
+    "copyCount": 1
+  },
+  {
+    "id": "seed-meeting-notes",
+    "title": "Daily Standup Update",
+    "content": "Yesterday: {{done}}\nToday: {{next}}\nBlockers: {{blockers}}",
+    "category": "general",
+    "isPinned": false,
+    "copyCount": 3
+  }
+]

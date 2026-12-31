@@ -1,0 +1,45 @@
+[
+  {
+    "id": "q1",
+    "question": "Which syntax creates a fillable variable in a CopyWise snippet?",
+    "options": ["[name]", "{{name}}", "<name>", "$name"],
+    "correctIndex": 1,
+    "explanation": "Double curly braces like {{name}} are automatically detected when copying."
+  },
+  {
+    "id": "q2",
+    "question": "Where are CopyWise profile, lessons, examples, and quiz data stored?",
+    "options": [
+      "A public cloud server",
+      "Locally in JSON on your device only",
+      "Inside email drafts",
+      "Only in temporary RAM"
+    ],
+    "correctIndex": 1,
+    "explanation": "CopyWise is offline-first and stores all data locally in JSON with zero APIs needed."
+  },
+  {
+    "id": "q3",
+    "question": "What happens when you tap Pin on a snippet?",
+    "options": [
+      "It deletes the snippet after copying",
+      "It appears on Dashboard and Bookmarks for quick access",
+      "It locks the app with a password",
+      "It sends the snippet to another device"
+    ],
+    "correctIndex": 1,
+    "explanation": "Pinned snippets stay prioritized on Dashboard, Reference, and Bookmarks."
+  },
+  {
+    "id": "q4",
+    "question": "Which type of information should you avoid saving in plain snippets?",
+    "options": [
+      "Meeting standup templates",
+      "Git commit message formats",
+      "Passwords and private banking PINs",
+      "Friendly follow-up emails"
+    ],
+    "correctIndex": 2,
+    "explanation": "Keep sensitive secrets and credentials in a dedicated password manager."
+  }
+]

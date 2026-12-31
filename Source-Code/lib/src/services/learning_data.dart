@@ -1,4 +1,17 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
+
+IconData _iconFromKey(String key) {
+  return switch (key) {
+    'data_object' => Icons.data_object_rounded,
+    'label' => Icons.label_outline_rounded,
+    'bookmark' => Icons.bookmark_outline_rounded,
+    'shield' => Icons.shield_outlined,
+    'download' => Icons.download_outlined,
+    _ => Icons.menu_book_outlined,
+  };
+}
 
 class LearnLesson {
   const LearnLesson({
@@ -7,7 +20,7 @@ class LearnLesson {
     required this.category,
     required this.summary,
     required this.body,
-    required this.icon,
+    required this.iconKey,
     required this.readTime,
   });
 
@@ -16,8 +29,37 @@ class LearnLesson {
   final String category;
   final String summary;
   final String body;
-  final IconData icon;
+  final String iconKey;
   final String readTime;
+
+  IconData get icon => _iconFromKey(iconKey);
+
+  Map<String, dynamic> toMap() => {
+        'id': id,
+        'title': title,
+        'category': category,
+        'summary': summary,
+        'body': body,
+        'iconKey': iconKey,
+        'readTime': readTime,
+      };
+
+  factory LearnLesson.fromMap(Map<String, dynamic> map) {
+    return LearnLesson(
+      id: map['id'] as String? ?? '',
+      title: map['title'] as String? ?? 'Untitled lesson',
+      category: map['category'] as String? ?? 'General',
+      summary: map['summary'] as String? ?? '',
+      body: map['body'] as String? ?? '',
+      iconKey: map['iconKey'] as String? ?? 'menu_book',
+      readTime: map['readTime'] as String? ?? '1 min',
+    );
+  }
+
+  String toJson() => jsonEncode(toMap());
+
+  factory LearnLesson.fromJson(String source) =>
+      LearnLesson.fromMap(jsonDecode(source) as Map<String, dynamic>);
 }
 
 class QuizQuestion {
@@ -34,6 +76,32 @@ class QuizQuestion {
   final List<String> options;
   final int correctIndex;
   final String explanation;
+
+  Map<String, dynamic> toMap() => {
+        'id': id,
+        'question': question,
+        'options': options,
+        'correctIndex': correctIndex,
+        'explanation': explanation,
+      };
+
+  factory QuizQuestion.fromMap(Map<String, dynamic> map) {
+    final rawOptions = (map['options'] as List<dynamic>? ?? const [])
+        .map((e) => e.toString())
+        .toList(growable: false);
+    return QuizQuestion(
+      id: map['id'] as String? ?? '',
+      question: map['question'] as String? ?? '',
+      options: rawOptions,
+      correctIndex: (map['correctIndex'] as num?)?.toInt() ?? 0,
+      explanation: map['explanation'] as String? ?? '',
+    );
+  }
+
+  String toJson() => jsonEncode(toMap());
+
+  factory QuizQuestion.fromJson(String source) =>
+      QuizQuestion.fromMap(jsonDecode(source) as Map<String, dynamic>);
 }
 
 const List<LearnLesson> kLearnLessons = [
@@ -44,7 +112,7 @@ const List<LearnLesson> kLearnLessons = [
     summary: 'Turn any static message into a reusable fill-in-the-blank template.',
     body:
         'Wrap variable words in double curly braces like {{name}} or {{topic}}. Whenever you tap Copy, CopyWise opens a quick sheet so you can fill in each value before it hits your clipboard.',
-    icon: Icons.data_object_rounded,
+    iconKey: 'data_object',
     readTime: '2 min',
   ),
   LearnLesson(
@@ -54,7 +122,7 @@ const List<LearnLesson> kLearnLessons = [
     summary: 'Group emails, commands, prompts, and addresses for faster lookup.',
     body:
         'Assign every snippet to a clear category in the editor. Use the Reference tab chips alongside the top search bar to filter dozens of snippets in seconds.',
-    icon: Icons.label_outline_rounded,
+    iconKey: 'label',
     readTime: '2 min',
   ),
   LearnLesson(
@@ -64,7 +132,7 @@ const List<LearnLesson> kLearnLessons = [
     summary: 'Keep your most-used snippets and study guides one tap away.',
     body:
         'Tap the pin icon on any snippet or the bookmark icon on any lesson. Pinned items appear on Dashboard and everything saved collects together in the Bookmarks tab.',
-    icon: Icons.bookmark_outline_rounded,
+    iconKey: 'bookmark',
     readTime: '1 min',
   ),
   LearnLesson(
@@ -73,18 +141,18 @@ const List<LearnLesson> kLearnLessons = [
     category: 'Safety',
     summary: 'Understand what stays local and what to avoid saving as plain text.',
     body:
-        'CopyWise stores all snippets and copy history on your device only. Avoid storing sensitive passwords, banking PINs, or API secrets in general snippet libraries.',
-    icon: Icons.shield_outlined,
+        'CopyWise stores all user profiles, lessons, examples, and quiz results locally in JSON on your device only. Avoid storing sensitive passwords, banking PINs, or API secrets in plain snippets.',
+    iconKey: 'shield',
     readTime: '2 min',
   ),
   LearnLesson(
     id: 'lesson-backup',
-    title: 'Backing Up Your Library',
+    title: 'Backing Up Your Local JSON',
     category: 'Maintenance',
-    summary: 'Export a clean JSON copy of your snippets anytime from Settings.',
+    summary: 'Export a clean JSON snapshot of your profile, snippets, and progress anytime.',
     body:
-        'Open Settings and tap "Export snippets as JSON" to copy your full library as formatted JSON. Store that backup safely when switching devices.',
-    icon: Icons.download_outlined,
+        'Open Settings and tap Export full JSON backup to copy your complete local dataset as formatted JSON. No cloud login or external API is needed.',
+    iconKey: 'download',
     readTime: '1 min',
   ),
 ];
@@ -99,15 +167,15 @@ const List<QuizQuestion> kQuizQuestions = [
   ),
   QuizQuestion(
     id: 'q2',
-    question: 'Where are CopyWise snippets and copy history stored?',
+    question: 'Where are CopyWise profile, lessons, examples, and quiz data stored?',
     options: [
       'A public cloud server',
-      'Locally on your device only',
+      'Locally in JSON on your device only',
       'Inside email drafts',
       'Only in temporary RAM',
     ],
     correctIndex: 1,
-    explanation: 'CopyWise is offline-first and saves data locally via shared_preferences.',
+    explanation: 'CopyWise is offline-first and stores all data locally in JSON with zero APIs needed.',
   ),
   QuizQuestion(
     id: 'q3',

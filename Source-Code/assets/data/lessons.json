@@ -1,0 +1,47 @@
+[
+  {
+    "id": "lesson-placeholders",
+    "title": "Using {{placeholder}} Templates",
+    "category": "Templates",
+    "summary": "Turn any static message into a reusable fill-in-the-blank template.",
+    "body": "Wrap variable words in double curly braces like {{name}} or {{topic}}. Whenever you tap Copy, CopyWise opens a quick sheet so you can fill in each value before it hits your clipboard.",
+    "iconKey": "data_object",
+    "readTime": "2 min"
+  },
+  {
+    "id": "lesson-categories",
+    "title": "Organizing With Categories",
+    "category": "Workflow",
+    "summary": "Group emails, commands, prompts, and addresses for faster lookup.",
+    "body": "Assign every snippet to a clear category in the editor. Use the Reference tab chips alongside the top search bar to filter dozens of snippets in seconds.",
+    "iconKey": "label",
+    "readTime": "2 min"
+  },
+  {
+    "id": "lesson-pinning",
+    "title": "Pinning & Bookmarks",
+    "category": "Speed",
+    "summary": "Keep your most-used snippets and study guides one tap away.",
+    "body": "Tap the pin icon on any snippet or the bookmark icon on any lesson. Pinned items appear on Dashboard and everything saved collects together in the Bookmarks tab.",
+    "iconKey": "bookmark",
+    "readTime": "1 min"
+  },
+  {
+    "id": "lesson-privacy",
+    "title": "Offline-First Privacy Habits",
+    "category": "Safety",
+    "summary": "Understand what stays local and what to avoid saving as plain text.",
+    "body": "CopyWise stores all user profiles, lessons, examples, and quiz results locally in JSON on your device only. Avoid storing sensitive passwords, banking PINs, or API secrets in plain snippets.",
+    "iconKey": "shield",
+    "readTime": "2 min"
+  },
+  {
+    "id": "lesson-backup",
+    "title": "Backing Up Your Local JSON",
+    "category": "Maintenance",
+    "summary": "Export a clean JSON snapshot of your profile, snippets, and progress anytime.",
+    "body": "Open Settings and tap Export full JSON backup to copy your complete local dataset as formatted JSON. No cloud login or external API is needed.",
+    "iconKey": "download",
+    "readTime": "1 min"
+  }
+]
