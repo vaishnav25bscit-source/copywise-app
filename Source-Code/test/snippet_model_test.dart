@@ -1,5 +1,7 @@
 import 'package:copywise/src/models/snippet.dart';
 import 'package:copywise/src/models/snippet_category.dart';
+import 'package:copywise/src/models/user_profile.dart';
+import 'package:copywise/src/services/learning_data.dart';
 import 'package:copywise/src/utils/formatters.dart';
 import 'package:copywise/src/utils/validators.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -67,6 +69,49 @@ void main() {
       expect(CopyWiseValidators.title(''), isNotNull);
       expect(CopyWiseValidators.title('a' * 61), isNotNull);
       expect(CopyWiseValidators.title('Quick Reply'), isNull);
+    });
+  });
+
+  group('Local JSON models', () {
+    test('UserProfile round-trips through JSON', () {
+      final profile = UserProfile(
+        displayName: 'Vaishnav',
+        role: 'BSc IT Student',
+        goal: 'Build offline-first apps',
+        dailyTarget: 5,
+        preferredCategory: SnippetCategory.code,
+        updatedAt: DateTime(2026, 12, 31),
+      );
+      final decoded = UserProfile.fromJson(profile.toJson());
+      expect(decoded.displayName, 'Vaishnav');
+      expect(decoded.preferredCategory, SnippetCategory.code);
+      expect(decoded.dailyTarget, 5);
+    });
+
+    test('LearnLesson and QuizQuestion round-trip through JSON', () {
+      const lesson = LearnLesson(
+        id: 'l1',
+        title: 'Offline JSON',
+        category: 'Data',
+        summary: 'Store locally',
+        body: 'No API needed.',
+        iconKey: 'shield',
+        readTime: '1 min',
+      );
+      final decodedLesson = LearnLesson.fromJson(lesson.toJson());
+      expect(decodedLesson.id, 'l1');
+      expect(decodedLesson.iconKey, 'shield');
+
+      const question = QuizQuestion(
+        id: 'q9',
+        question: 'API required?',
+        options: ['Yes', 'No'],
+        correctIndex: 1,
+        explanation: 'All data lives locally in JSON.',
+      );
+      final decodedQuestion = QuizQuestion.fromJson(question.toJson());
+      expect(decodedQuestion.correctIndex, 1);
+      expect(decodedQuestion.options.length, 2);
     });
   });
 }

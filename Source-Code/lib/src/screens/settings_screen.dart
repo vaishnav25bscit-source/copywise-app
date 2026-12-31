@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../providers/copywise_controller.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
     super.key,
     required this.controller,
@@ -17,20 +17,105 @@ class SettingsScreen extends StatelessWidget {
   final VoidCallback onClearHistory;
 
   @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  Future<void> _editProfile() async {
+    final profile = widget.controller.userProfile;
+    final nameController = TextEditingController(text: profile.displayName);
+    final roleController = TextEditingController(text: profile.role);
+    final goalController = TextEditingController(text: profile.goal);
+
+    final saved = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Edit local profile'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: nameController,
+                decoration: const InputDecoration(labelText: 'Display name'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: roleController,
+                decoration: const InputDecoration(labelText: 'Role'),
+              ),
+              const SizedBox(height: 12),
+              TextField(
+                controller: goalController,
+                maxLines: 2,
+                decoration: const InputDecoration(labelText: 'Learning goal'),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+
+    if (saved == true) {
+      await widget.controller.updateUserProfile(
+        displayName: nameController.text,
+        role: roleController.text,
+        goal: goalController.text,
+      );
+    }
+    nameController.dispose();
+    roleController.dispose();
+    goalController.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
+    final controller = widget.controller;
+    final profile = controller.userProfile;
 
     return SafeArea(
       child: ListView(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 100),
         children: [
           Text(
-            'Settings',
-            style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                  fontWeight: FontWeight.w800,
+            'Profile',
+            style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  color: colors.onSurfaceVariant,
                 ),
           ),
-          const SizedBox(height: 18),
+          const SizedBox(height: 8),
+          Card(
+            margin: EdgeInsets.zero,
+            child: ListTile(
+              leading: CircleAvatar(
+                backgroundColor: colors.primaryContainer,
+                child: Icon(Icons.person_outline, color: colors.primary),
+              ),
+              title: Text(
+                profile.displayName,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+              subtitle: Text('${profile.role}\n${profile.goal}'),
+              isThreeLine: true,
+              trailing: IconButton(
+                tooltip: 'Edit profile',
+                onPressed: _editProfile,
+                icon: const Icon(Icons.edit_outlined),
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
           Text(
             'Appearance',
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
@@ -135,7 +220,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 22),
           Text(
-            'Data & backup',
+            'Local JSON data (no API needed)',
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   color: colors.onSurfaceVariant,
                 ),
@@ -146,17 +231,29 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               children: [
                 ListTile(
+                  leading: const Icon(Icons.storage_outlined),
+                  title: const Text('Offline JSON snapshot'),
+                  subtitle: Text(
+                    '1 profile • ${controller.lessons.length} lessons • '
+                    '${controller.allSnippets.length} examples • '
+                    '${controller.quizQuestions.length} quiz questions',
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
                   leading: const Icon(Icons.download_outlined),
-                  title: const Text('Export snippets as JSON'),
-                  subtitle: const Text('Copy a full local backup to clipboard'),
-                  onTap: onExportJson,
+                  title: const Text('Export full JSON backup'),
+                  subtitle: const Text(
+                    'Copies profile, lessons, examples, quiz stats & history',
+                  ),
+                  onTap: widget.onExportJson,
                 ),
                 const Divider(height: 1),
                 ListTile(
                   leading: const Icon(Icons.restore_outlined),
-                  title: const Text('Restore starter snippets'),
-                  subtitle: const Text('Adds any missing built-in templates'),
-                  onTap: onRestoreStarters,
+                  title: const Text('Restore starter examples'),
+                  subtitle: const Text('Adds any missing examples from assets/data/'),
+                  onTap: widget.onRestoreStarters,
                 ),
                 const Divider(height: 1),
                 ListTile(
@@ -166,7 +263,7 @@ class SettingsScreen extends StatelessWidget {
                     style: TextStyle(color: colors.error),
                   ),
                   subtitle: Text('${controller.history.length} saved entries'),
-                  onTap: onClearHistory,
+                  onTap: widget.onClearHistory,
                 ),
               ],
             ),
@@ -187,7 +284,7 @@ class SettingsScreen extends StatelessWidget {
                   leading: Icon(Icons.verified_user_outlined),
                   title: Text('CopyWise v1.0.0'),
                   subtitle: Text(
-                    '100% offline-first. Your snippets and copy history stay on this device.',
+                    '100% offline-first. Zero APIs required — all data stays in local JSON on this device.',
                   ),
                 ),
                 Divider(height: 1),

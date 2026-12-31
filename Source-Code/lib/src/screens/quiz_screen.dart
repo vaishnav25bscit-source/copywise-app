@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../providers/copywise_controller.dart';
 import '../services/learning_data.dart';
 
 class QuizScreen extends StatefulWidget {
-  const QuizScreen({super.key});
+  const QuizScreen({super.key, required this.controller});
+
+  final CopyWiseController controller;
 
   @override
   State<QuizScreen> createState() => _QuizScreenState();
@@ -11,17 +14,31 @@ class QuizScreen extends StatefulWidget {
 
 class _QuizScreenState extends State<QuizScreen> {
   final Map<String, int> _answers = {};
+  bool _recordedRun = false;
+
+  List<QuizQuestion> get _questions => widget.controller.quizQuestions;
 
   int get _score {
     var total = 0;
-    for (final q in kQuizQuestions) {
+    for (final q in _questions) {
       if (_answers[q.id] == q.correctIndex) total++;
     }
     return total;
   }
 
+  void _selectAnswer(String questionId, int optionIndex) {
+    setState(() => _answers[questionId] = optionIndex);
+    if (!_recordedRun && _answers.length == _questions.length && _questions.isNotEmpty) {
+      _recordedRun = true;
+      widget.controller.recordQuizResult(_score);
+    }
+  }
+
   void _reset() {
-    setState(() => _answers.clear());
+    setState(() {
+      _answers.clear();
+      _recordedRun = false;
+    });
   }
 
   @override
@@ -45,11 +62,11 @@ class _QuizScreenState extends State<QuizScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Score: $_score / ${kQuizQuestions.length}',
+                        'Score: $_score / ${_questions.length}',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                       Text(
-                        '$answeredCount of ${kQuizQuestions.length} answered',
+                        '$answeredCount answered • Best: ${widget.controller.bestQuizScore}/${_questions.length}',
                         style: Theme.of(context).textTheme.bodySmall?.copyWith(
                               color: colors.onSurfaceVariant,
                             ),
@@ -68,14 +85,13 @@ class _QuizScreenState extends State<QuizScreen> {
           ),
         ),
         const SizedBox(height: 14),
-        for (var i = 0; i < kQuizQuestions.length; i++) ...[
+        for (var i = 0; i < _questions.length; i++) ...[
           _QuestionCard(
             index: i,
-            question: kQuizQuestions[i],
-            selectedIndex: _answers[kQuizQuestions[i].id],
-            onSelect: (optionIndex) {
-              setState(() => _answers[kQuizQuestions[i].id] = optionIndex);
-            },
+            question: _questions[i],
+            selectedIndex: _answers[_questions[i].id],
+            onSelect: (optionIndex) =>
+                _selectAnswer(_questions[i].id, optionIndex),
           ),
           const SizedBox(height: 12),
         ],

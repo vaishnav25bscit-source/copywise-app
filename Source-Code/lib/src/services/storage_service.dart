@@ -1,22 +1,52 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/copy_history_entry.dart';
 import '../models/snippet.dart';
-import 'seed_data.dart';
+import '../models/user_profile.dart';
+import 'local_json_store.dart';
 
 class StorageService {
+  StorageService({LocalJsonStore? jsonStore})
+      : _jsonStore = jsonStore ?? const LocalJsonStore();
+
+  final LocalJsonStore _jsonStore;
+
+  static const _profileKey = 'copywise_user_profile_v1';
   static const _snippetsKey = 'copywise_snippets_v1';
   static const _historyKey = 'copywise_history_v1';
   static const _themeKey = 'copywise_theme_mode_v1';
   static const _fontScaleKey = 'copywise_font_scale_v1';
   static const _bookmarksKey = 'copywise_bookmarked_lessons_v1';
+  static const _quizStatsKey = 'copywise_quiz_stats_v1';
+
+  Future<UserProfile> loadUserProfile() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_profileKey);
+    if (raw != null) {
+      try {
+        return UserProfile.fromJson(raw);
+      } catch (_) {
+        // Fall back to bundled JSON profile.
+      }
+    }
+    final defaultProfile = await _jsonStore.loadDefaultProfile();
+    await saveUserProfile(defaultProfile);
+    return defaultProfile;
+  }
+
+  Future<void> saveUserProfile(UserProfile profile) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_profileKey, profile.toJson());
+  }
 
   Future<List<Snippet>> loadSnippets() async {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getStringList(_snippetsKey);
     if (raw == null) {
-      final seeded = buildSeedSnippets();
+      final seeded = await _jsonStore.loadExamples();
       await saveSnippets(seeded);
       return seeded;
     }
@@ -95,5 +125,39 @@ class StorageService {
   Future<void> saveBookmarkedLessons(Set<String> ids) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_bookmarksKey, ids.toList(growable: false));
+  }
+
+  Future<Map<String, int>> loadQuizStats() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_quizStatsKey);
+    if (raw == null) {
+      return {'bestScore': 0, 'lastScore': 0, 'attempts': 0};
+    }
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return {
+        'bestScore': (decoded['bestScore'] as num?)?.toInt() ?? 0,
+        'lastScore': (decoded['lastScore'] as num?)?.toInt() ?? 0,
+        'attempts': (decoded['attempts'] as num?)?.toInt() ?? 0,
+      };
+    } catch (_) {
+      return {'bestScore': 0, 'lastScore': 0, 'attempts': 0};
+    }
+  }
+
+  Future<void> saveQuizStats({
+    required int bestScore,
+    required int lastScore,
+    required int attempts,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _quizStatsKey,
+      jsonEncode({
+        'bestScore': bestScore,
+        'lastScore': lastScore,
+        'attempts': attempts,
+      }),
+    );
   }
 }

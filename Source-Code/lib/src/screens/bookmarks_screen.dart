@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/snippet.dart';
 import '../providers/copywise_controller.dart';
-import '../services/learning_data.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/snippet_card.dart';
 
@@ -30,7 +29,7 @@ class BookmarksScreen extends StatelessWidget {
           snippet.category.label.toLowerCase().contains(query);
     }).toList();
 
-    final savedLessons = kLearnLessons.where((lesson) {
+    final savedLessons = controller.lessons.where((lesson) {
       if (!controller.isLessonBookmarked(lesson.id)) return false;
       if (query.isEmpty) return true;
       return lesson.title.toLowerCase().contains(query) ||

@@ -5,16 +5,20 @@ import 'package:material_ui/material_ui.dart';
 import '../models/copy_history_entry.dart';
 import '../models/snippet.dart';
 import '../models/snippet_category.dart';
+import '../models/user_profile.dart';
 import '../services/clipboard_service.dart';
-import '../services/seed_data.dart';
+import '../services/learning_data.dart';
+import '../services/local_json_store.dart';
 import '../services/storage_service.dart';
 
 class CopyWiseController extends ChangeNotifier {
   CopyWiseController({
     StorageService? storage,
     ClipboardService? clipboard,
+    LocalJsonStore? jsonStore,
   })  : _storage = storage ?? StorageService(),
-        _clipboard = clipboard ?? const ClipboardService();
+        _clipboard = clipboard ?? const ClipboardService(),
+        _jsonStore = jsonStore ?? const LocalJsonStore();
 
   static const int maxHistoryEntries = 50;
   static const double minFontScale = 0.85;
@@ -22,10 +26,17 @@ class CopyWiseController extends ChangeNotifier {
 
   final StorageService _storage;
   final ClipboardService _clipboard;
+  final LocalJsonStore _jsonStore;
 
+  UserProfile _userProfile = UserProfile.defaults();
+  List<LearnLesson> _lessons = kLearnLessons;
+  List<QuizQuestion> _quizQuestions = kQuizQuestions;
   List<Snippet> _snippets = [];
   List<CopyHistoryEntry> _history = [];
   Set<String> _bookmarkedLessonIds = {};
+  int _bestQuizScore = 0;
+  int _lastQuizScore = 0;
+  int _quizAttempts = 0;
   ThemeMode _themeMode = ThemeMode.system;
   double _fontScale = 1.0;
   bool _isLoaded = false;
@@ -34,6 +45,12 @@ class CopyWiseController extends ChangeNotifier {
   SnippetCategory? _selectedCategory;
 
   bool get isLoaded => _isLoaded;
+  UserProfile get userProfile => _userProfile;
+  List<LearnLesson> get lessons => List.unmodifiable(_lessons);
+  List<QuizQuestion> get quizQuestions => List.unmodifiable(_quizQuestions);
+  int get bestQuizScore => _bestQuizScore;
+  int get lastQuizScore => _lastQuizScore;
+  int get quizAttempts => _quizAttempts;
   ThemeMode get themeMode => _themeMode;
   double get fontScale => _fontScale;
   String get searchQuery => _searchQuery;
@@ -75,13 +92,47 @@ class CopyWiseController extends ChangeNotifier {
       _snippets.fold<int>(0, (sum, snippet) => sum + snippet.copyCount);
 
   Future<void> load() async {
+    _userProfile = await _storage.loadUserProfile();
+    _lessons = await _jsonStore.loadLessons();
+    _quizQuestions = await _jsonStore.loadQuizQuestions();
     _snippets = await _storage.loadSnippets();
     _history = await _storage.loadHistory();
     _bookmarkedLessonIds = await _storage.loadBookmarkedLessons();
+    final quizStats = await _storage.loadQuizStats();
+    _bestQuizScore = quizStats['bestScore'] ?? 0;
+    _lastQuizScore = quizStats['lastScore'] ?? 0;
+    _quizAttempts = quizStats['attempts'] ?? 0;
     _themeMode = await _storage.loadThemeMode();
     _fontScale = await _storage.loadFontScale();
     _isLoaded = true;
     notifyListeners();
+  }
+
+  Future<void> updateUserProfile({
+    required String displayName,
+    required String role,
+    required String goal,
+  }) async {
+    _userProfile = _userProfile.copyWith(
+      displayName: displayName.trim().isEmpty ? 'CopyWise Learner' : displayName.trim(),
+      role: role.trim().isEmpty ? 'Student & Builder' : role.trim(),
+      goal: goal.trim(),
+      updatedAt: DateTime.now(),
+    );
+    notifyListeners();
+    await _storage.saveUserProfile(_userProfile);
+  }
+
+  Future<void> recordQuizResult(int score) async {
+    _lastQuizScore = score;
+    if (score > _bestQuizScore) _bestQuizScore = score;
+    _quizAttempts += 1;
+    notifyListeners();
+    await _storage.saveQuizStats(
+      bestScore: _bestQuizScore,
+      lastScore: _lastQuizScore,
+      attempts: _quizAttempts,
+    );
   }
 
   void setSearchQuery(String query) {
@@ -236,8 +287,8 @@ class CopyWiseController extends ChangeNotifier {
 
   Future<void> restoreStarterSnippets() async {
     final existingIds = _snippets.map((s) => s.id).toSet();
-    final toAdd =
-        buildSeedSnippets().where((s) => !existingIds.contains(s.id)).toList();
+    final loaded = await _jsonStore.loadExamples();
+    final toAdd = loaded.where((s) => !existingIds.contains(s.id)).toList();
     if (toAdd.isEmpty) return;
     _snippets = [...toAdd, ..._snippets];
     notifyListeners();
@@ -245,8 +296,22 @@ class CopyWiseController extends ChangeNotifier {
   }
 
   String exportSnippetsAsJson() {
-    final encoder = const JsonEncoder.withIndent('  ');
-    return encoder.convert(_snippets.map((s) => s.toMap()).toList());
+    const encoder = JsonEncoder.withIndent('  ');
+    return encoder.convert({
+      'exportedAt': DateTime.now().toIso8601String(),
+      'offlineOnly': true,
+      'userProfile': _userProfile.toMap(),
+      'lessons': _lessons.map((l) => l.toMap()).toList(),
+      'bookmarkedLessonIds': _bookmarkedLessonIds.toList(),
+      'examples': _snippets.map((s) => s.toMap()).toList(),
+      'quiz': {
+        'bestScore': _bestQuizScore,
+        'lastScore': _lastQuizScore,
+        'attempts': _quizAttempts,
+        'questions': _quizQuestions.map((q) => q.toMap()).toList(),
+      },
+      'history': _history.map((h) => h.toMap()).toList(),
+    });
   }
 
   Future<void> _recordHistory({

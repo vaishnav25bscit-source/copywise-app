@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../providers/copywise_controller.dart';
-import '../services/learning_data.dart';
 import '../widgets/empty_state.dart';
 
 class LearnScreen extends StatelessWidget {
@@ -15,7 +14,7 @@ class LearnScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final query = controller.searchQuery.trim().toLowerCase();
-    final lessons = kLearnLessons.where((lesson) {
+    final lessons = controller.lessons.where((lesson) {
       if (query.isEmpty) return true;
       return lesson.title.toLowerCase().contains(query) ||
           lesson.category.toLowerCase().contains(query) ||

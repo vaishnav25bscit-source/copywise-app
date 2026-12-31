@@ -250,7 +250,7 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
                   onOpenLibrary: () => setState(() => _selectedIndex = 3),
                 ),
                 LearnScreen(controller: _controller),
-                const QuizScreen(),
+                QuizScreen(controller: _controller),
                 LibraryScreen(
                   controller: _controller,
                   onCreateSnippet: () => _openEditor(scaffoldContext),
