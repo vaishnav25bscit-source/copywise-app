@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0a5b4b2] - 2026-12-31 12:23:00 IST
+
+- **Progression**: `88d3975` --> `52213cf` --> `0a5b4b2`
+- **Old Commit Hash**: `88d3975`
+- **New Commit Hash**: `0a5b4b2`
+- **Timestamp (IST)**: `2026-12-31 12:23:00 IST`
+- **Commit Message**: `feat(learn): add public domain and Creative Commons license guide`
+
+### Progression Summary
+Added the "Public Domain & Creative Commons Guide" lesson (lesson-public-domain-cc) to assets/data/lessons.json and learning_data.dart.
+Covers Public Domain, CC0, CC BY, CC BY-SA, CC BY-NC, and CC BY-ND in plain student-friendly language.
+Includes the educational-use-only, not-legal-advice disclaimer.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [88d3975] - 2026-12-31 12:21:00 IST
 
 - **Progression**: `8cb1d2d` --> `1f9e181` --> `88d3975`
