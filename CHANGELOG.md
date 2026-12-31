@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5779c62] - 2026-12-31 11:56:00 IST
+
+- **Progression**: `2a205d0` --> `f3b44bb` --> `5779c62`
+- **Old Commit Hash**: `2a205d0`
+- **New Commit Hash**: `5779c62`
+- **Timestamp (IST)**: `2026-12-31 11:56:00 IST`
+- **Commit Message**: `feat(auth): persist guest mode and upgrade continue-as-guest button`
+
+### Progression Summary
+Added persisted guest mode preference (loadGuestMode/saveGuestMode) in StorageService and continueAsGuest() in CopyWiseController.
+Upgraded the Continue as guest action on AuthScreen to a prominent outlined button with explanatory copy that saves guest mode.
+Updated SettingsScreen to display "Browsing as Guest" with a quick Sign in button while preserving all local progress.
+Signing in or signing up cleanly clears the guest mode flag.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [2a205d0] - 2026-12-31 11:51:00 IST
 
 - **Progression**: `3ad6031` --> `00ea4fc` --> `2a205d0`
