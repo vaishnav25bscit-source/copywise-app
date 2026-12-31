@@ -1,11 +1,11 @@
 {
-    "name": "rainwater_calculator",
-    "short_name": "rainwater_calculator",
+    "name": "CopyWise",
+    "short_name": "CopyWise",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#3B5BDB",
+    "theme_color": "#3B5BDB",
+    "description": "Offline-first smart clipboard and reusable snippet manager.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
