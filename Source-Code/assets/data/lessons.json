@@ -45,6 +45,15 @@
     "readTime": "2 min"
   },
   {
+    "id": "lesson-public-domain-cc",
+    "title": "Public Domain & Creative Commons Guide",
+    "category": "Licensing",
+    "summary": "Know what you can freely reuse under Public Domain, CC0, CC BY, CC BY-SA, CC BY-NC, and CC BY-ND.",
+    "body": "Public Domain: Works whose copyright has expired or been waived. Anyone can copy, modify, or share them for free — though giving credit is still great academic practice.\n\nCC0 (No Rights Reserved): Creators dedicate the work to the public domain. Free to use, remix, and share even commercially without asking.\n\nCC BY (Attribution): Free to copy, edit, and share — even commercially — as long as you give clear credit to the original creator.\n\nCC BY-SA (ShareAlike): Like CC BY, give credit — and if you remix or build on the work, you must share your new version under the same CC BY-SA license.\n\nCC BY-NC (NonCommercial): Give credit, and use or remix only for non-commercial purposes (great for class projects, not paid products).\n\nCC BY-ND (NoDerivatives): Give credit, and share the work only as-is without editing, cropping, or remixing it. Educational use only, not legal advice.",
+    "iconKey": "label",
+    "readTime": "3 min"
+  },
+  {
     "id": "lesson-placeholders",
     "title": "Using {{placeholder}} Templates",
     "category": "Templates",
