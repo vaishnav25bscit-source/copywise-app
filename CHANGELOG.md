@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [193a2c2] - 2026-12-31 13:00:00 IST
+
+- **Progression**: `d8ba135` --> `f6d23ba` --> `193a2c2`
+- **Old Commit Hash**: `d8ba135`
+- **New Commit Hash**: `193a2c2`
+- **Timestamp (IST)**: `2026-12-31 13:00:00 IST`
+- **Commit Message**: `test: add unit and widget tests for auth, dashboard stats, JSON backup, quiz, and search`
+
+### Progression Summary
+Added unit tests in controller_flows_test.dart covering dashboard stats updates, study streak, last read chapter, missed concepts, full JSON export/import round-trips, invalid JSON rejection, progress reset, and search/topic/status filtering.
+Added widget tests in ui_flows_test.dart covering AuthScreen validation/password toggle/guest button and QuizScreen MCQ/Scenario filters, instant explanations, and Review missed mode.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [d8ba135] - 2026-12-31 12:49:00 IST
 
 - **Progression**: `0280114` --> `8a93def` --> `d8ba135`
