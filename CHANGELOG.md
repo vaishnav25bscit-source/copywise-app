@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fadfee3] - 2026-12-31 11:23:00 IST
+
+- **Progression**: `698627d` --> `351f531` --> `fadfee3`
+- **Old Commit Hash**: `698627d`
+- **New Commit Hash**: `fadfee3`
+- **Timestamp (IST)**: `2026-12-31 11:23:00 IST`
+- **Commit Message**: `feat(theme): add readable typography scale and persisted font scaling`
+
+### Progression Summary
+Added readable typography tuning with clear line heights, letter spacing, and contrast in AppTheme for light and dark modes.
+Added persisted fontScale preference (0.85x to 1.4x) in StorageService and CopyWiseController.
+Added toggleLightDark() helper in CopyWiseController for one-tap theme switching.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [698627d] - 2026-12-31 11:21:00 IST
 
 - **Progression**: `47844a9` --> `8df5637` --> `698627d`
