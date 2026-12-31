@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../models/snippet.dart';
 import '../providers/copywise_controller.dart';
 import '../widgets/category_chip_bar.dart';
+import '../widgets/comparison_tables_card.dart';
 import '../widgets/empty_state.dart';
 import '../widgets/snippet_card.dart';
 
@@ -77,18 +78,23 @@ class LibraryScreen extends StatelessWidget {
                   actionLabel: 'New snippet',
                   onAction: onCreateSnippet,
                 )
-              : ListView.separated(
-                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 100),
-                  itemCount: items.length,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+              : ListView.builder(
+                  padding: const EdgeInsets.fromLTRB(0, 4, 0, 100),
+                  itemCount: items.length + 1,
                   itemBuilder: (context, index) {
-                    final snippet = items[index];
-                    return SnippetCard(
-                      snippet: snippet,
-                      onCopy: () => onCopySnippet(snippet),
-                      onTogglePin: () => controller.togglePin(snippet.id),
-                      onEdit: () => onEditSnippet(snippet),
-                      onDelete: () => onDeleteSnippet(snippet),
+                    if (index == 0) {
+                      return const ComparisonTablesCard();
+                    }
+                    final snippet = items[index - 1];
+                    return Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                      child: SnippetCard(
+                        snippet: snippet,
+                        onCopy: () => onCopySnippet(snippet),
+                        onTogglePin: () => controller.togglePin(snippet.id),
+                        onEdit: () => onEditSnippet(snippet),
+                        onDelete: () => onDeleteSnippet(snippet),
+                      ),
                     );
                   },
                 ),
