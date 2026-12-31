@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d8ba135] - 2026-12-31 12:49:00 IST
+
+- **Progression**: `0280114` --> `8a93def` --> `d8ba135`
+- **Old Commit Hash**: `0280114`
+- **New Commit Hash**: `d8ba135`
+- **Timestamp (IST)**: `2026-12-31 12:49:00 IST`
+- **Commit Message**: `feat(settings): add local JSON import backup and confirmed profile progress reset`
+
+### Progression Summary
+Expanded exportSnippetsAsJson() to include completed lessons, checklist state, missed concepts, last read lesson, and study streak.
+Added importBackupFromJson() with safe parsing/error handling and resetCurrentProfileProgress() in CopyWiseController.
+Added Import JSON backup dialog and a confirmed Reset profile progress option in SettingsScreen.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [0280114] - 2026-12-31 12:47:00 IST
 
 - **Progression**: `a8109c8` --> `ac90174` --> `0280114`
