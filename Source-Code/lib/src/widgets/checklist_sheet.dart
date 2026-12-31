@@ -209,7 +209,7 @@ class _ChecklistSheetState extends State<_ChecklistSheet> {
     if (ctrl == null) return buildBody();
     return ListenableBuilder(
       listenable: ctrl,
-      builder: (_, __) => buildBody(),
+      builder: (_, _) => buildBody(),
     );
   }
 }

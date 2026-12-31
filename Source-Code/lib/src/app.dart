@@ -103,7 +103,7 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
           appBar: AppBar(title: const Text('Copy History')),
           body: ListenableBuilder(
             listenable: _controller,
-            builder: (_, __) => HistoryScreen(
+            builder: (_, _) => HistoryScreen(
               controller: _controller,
               onRecopy: (entry) => _recopyEntry(routeContext, entry),
               onClearHistory: () async {
@@ -126,7 +126,7 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
           appBar: AppBar(title: const Text('Settings')),
           body: ListenableBuilder(
             listenable: _controller,
-            builder: (_, __) => SettingsScreen(
+            builder: (_, _) => SettingsScreen(
               controller: _controller,
               onExportJson: () => _exportJson(routeContext),
               onRestoreStarters: () async {

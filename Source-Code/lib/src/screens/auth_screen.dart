@@ -288,7 +288,7 @@ class _AuthScreenState extends State<AuthScreen> {
                                   ? null
                                   : () async {
                                       await widget.controller.continueAsGuest();
-                                      if (!mounted) return;
+                                      if (!context.mounted) return;
                                       if (widget.onAuthenticated != null) {
                                         widget.onAuthenticated!();
                                       } else {

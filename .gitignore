@@ -5,3 +5,6 @@ Source-Code/.dart_tool/
 Source-Code/build/
 Source-Code/.idea/
 *.iml
+dist/*.apk
+apk/*.apk
+*.aab
