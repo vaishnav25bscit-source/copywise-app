@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [98ad724] - 2026-12-31 12:30:00 IST
+
+- **Progression**: `35756e8` --> `2c34027` --> `98ad724`
+- **Old Commit Hash**: `35756e8`
+- **New Commit Hash**: `98ad724`
+- **Timestamp (IST)**: `2026-12-31 12:30:00 IST`
+- **Commit Message**: `feat(checklist): add persisted pre-submission checklist for attributes, licenses, links, and permissions`
+
+### Progression Summary
+Added persisted checklist state in StorageService and CopyWiseController (toggleChecklistItem, resetChecklist).
+Upgraded checklist_sheet.dart into a grouped 8-item pre-submission checklist covering Attributes, Licenses, Source Links, and Permissions.
+Added a live completion progress bar, "All checks complete — ready to submit!" banner, and Reset button.
+Wired CopyWiseController into showChecklistSheet in app.dart.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [35756e8] - 2026-12-31 12:27:00 IST
 
 - **Progression**: `bbb7f7d` --> `9291bbf` --> `35756e8`
