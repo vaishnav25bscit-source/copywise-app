@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [35756e8] - 2026-12-31 12:27:00 IST
+
+- **Progression**: `bbb7f7d` --> `9291bbf` --> `35756e8`
+- **Old Commit Hash**: `bbb7f7d`
+- **New Commit Hash**: `35756e8`
+- **Timestamp (IST)**: `2026-12-31 12:27:00 IST`
+- **Commit Message**: `feat(examples): add 10 tagged examples for code, slides, images, and AI drafts`
+
+### Progression Summary
+Added 10 practical copyright reuse examples covering code, slides, images, and AI drafts to assets/data/examples.json and seed_data.dart.
+Tagged each example clearly as [SAFE], [CHECK LICENSE], or [NEEDS PERMISSION] for quick student lookup in Reference.
+Covers MIT code, personal lab work, unlicensed classmate repos, CC0/CC BY slides, textbook decks, campus photos, stock images, and AI drafts.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [bbb7f7d] - 2026-12-31 12:24:00 IST
 
 - **Progression**: `0a5b4b2` --> `d8cb007` --> `bbb7f7d`
