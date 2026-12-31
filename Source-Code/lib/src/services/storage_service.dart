@@ -24,6 +24,7 @@ class StorageService {
   static const _lastLessonKey = 'copywise_last_read_lesson_v1';
   static const _quizStatsKey = 'copywise_quiz_stats_v1';
   static const _missedConceptsKey = 'copywise_missed_concepts_v1';
+  static const _checklistKey = 'copywise_presubmission_checklist_v1';
   static const _studyStreakKey = 'copywise_study_streak_v1';
   static const _guestModeKey = 'copywise_guest_mode_v1';
 
@@ -167,6 +168,16 @@ class StorageService {
   Future<void> saveMissedConcepts(Map<String, int> counts) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_missedConceptsKey, jsonEncode(counts));
+  }
+
+  Future<Set<String>> loadChecklistItems() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_checklistKey) ?? const []).toSet();
+  }
+
+  Future<void> saveChecklistItems(Set<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_checklistKey, ids.toList(growable: false));
   }
 
   Future<Map<String, int>> loadQuizStats() async {

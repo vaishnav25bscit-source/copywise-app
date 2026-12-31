@@ -252,7 +252,8 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
                   onOpenLibrary: () => setState(() => _selectedIndex = 3),
                   onResumeLastLesson: () => setState(() => _selectedIndex = 1),
                   onStartQuickQuiz: () => setState(() => _selectedIndex = 2),
-                  onOpenChecklist: () => showChecklistSheet(scaffoldContext),
+                  onOpenChecklist: () =>
+                      showChecklistSheet(scaffoldContext, controller: _controller),
                   onOpenCitationHelp: () => showCitationHelpSheet(scaffoldContext),
                 ),
                 LearnScreen(controller: _controller),

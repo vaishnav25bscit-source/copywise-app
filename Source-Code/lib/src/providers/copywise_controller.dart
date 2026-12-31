@@ -45,6 +45,7 @@ class CopyWiseController extends ChangeNotifier {
   Set<String> _completedLessonIds = {};
   String? _lastReadLessonId;
   Map<String, int> _missedConceptCounts = {};
+  Set<String> _checkedChecklistIds = {};
   int _bestQuizScore = 0;
   int _lastQuizScore = 0;
   int _totalQuizScore = 0;
@@ -84,6 +85,7 @@ class CopyWiseController extends ChangeNotifier {
   SnippetCategory? get selectedCategory => _selectedCategory;
   Set<String> get bookmarkedLessonIds => Set.unmodifiable(_bookmarkedLessonIds);
   Set<String> get completedLessonIds => Set.unmodifiable(_completedLessonIds);
+  Set<String> get checkedChecklistIds => Set.unmodifiable(_checkedChecklistIds);
 
   LearnLesson? get lastReadLesson {
     if (_lessons.isEmpty) return null;
@@ -195,6 +197,7 @@ class CopyWiseController extends ChangeNotifier {
     _completedLessonIds = await _storage.loadCompletedLessons();
     _lastReadLessonId = await _storage.loadLastReadLessonId();
     _missedConceptCounts = await _storage.loadMissedConcepts();
+    _checkedChecklistIds = await _storage.loadChecklistItems();
     final quizStats = await _storage.loadQuizStats();
     _bestQuizScore = quizStats['bestScore'] ?? 0;
     _lastQuizScore = quizStats['lastScore'] ?? 0;
@@ -390,6 +393,22 @@ class CopyWiseController extends ChangeNotifier {
     _missedConceptCounts = next;
     notifyListeners();
     await _storage.saveMissedConcepts(_missedConceptCounts);
+  }
+
+  Future<void> toggleChecklistItem(String itemId) async {
+    final next = Set<String>.from(_checkedChecklistIds);
+    if (!next.add(itemId)) {
+      next.remove(itemId);
+    }
+    _checkedChecklistIds = next;
+    notifyListeners();
+    await _storage.saveChecklistItems(_checkedChecklistIds);
+  }
+
+  Future<void> resetChecklist() async {
+    _checkedChecklistIds = {};
+    notifyListeners();
+    await _storage.saveChecklistItems(_checkedChecklistIds);
   }
 
   Future<void> toggleLessonCompleted(String lessonId) async {
