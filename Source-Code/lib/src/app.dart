@@ -3,9 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'models/copy_history_entry.dart';
 import 'models/snippet.dart';
 import 'providers/copywise_controller.dart';
+import 'screens/bookmarks_screen.dart';
 import 'screens/history_screen.dart';
 import 'screens/home_screen.dart';
+import 'screens/learn_screen.dart';
 import 'screens/library_screen.dart';
+import 'screens/quiz_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/snippet_editor_screen.dart';
 import 'theme/app_theme.dart';
@@ -23,6 +26,7 @@ class CopyWiseApp extends StatefulWidget {
 class _CopyWiseAppState extends State<CopyWiseApp> {
   late final CopyWiseController _controller;
   late final bool _ownsController;
+  late final TextEditingController _searchController;
   int _selectedIndex = 0;
 
   @override
@@ -30,6 +34,7 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
     super.initState();
     _ownsController = widget.controller == null;
     _controller = widget.controller ?? CopyWiseController();
+    _searchController = TextEditingController(text: _controller.searchQuery);
     if (!_controller.isLoaded) {
       _controller.load();
     }
@@ -37,6 +42,7 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
 
   @override
   void dispose() {
+    _searchController.dispose();
     if (_ownsController) {
       _controller.dispose();
     }
@@ -86,6 +92,58 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
       );
       if (context.mounted) _showSnack(context, 'Updated "${result.title}"');
     }
+  }
+
+  Future<void> _openHistory(BuildContext context) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => Scaffold(
+          appBar: AppBar(title: const Text('Copy History')),
+          body: ListenableBuilder(
+            listenable: _controller,
+            builder: (_, __) => HistoryScreen(
+              controller: _controller,
+              onRecopy: (entry) => _recopyEntry(routeContext, entry),
+              onClearHistory: () async {
+                await _controller.clearHistory();
+                if (routeContext.mounted) {
+                  _showSnack(routeContext, 'Cleared copy history');
+                }
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openSettings(BuildContext context) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (routeContext) => Scaffold(
+          appBar: AppBar(title: const Text('Settings')),
+          body: ListenableBuilder(
+            listenable: _controller,
+            builder: (_, __) => SettingsScreen(
+              controller: _controller,
+              onExportJson: () => _exportJson(routeContext),
+              onRestoreStarters: () async {
+                await _controller.restoreStarterSnippets();
+                if (routeContext.mounted) {
+                  _showSnack(routeContext, 'Restored starter snippets');
+                }
+              },
+              onClearHistory: () async {
+                await _controller.clearHistory();
+                if (routeContext.mounted) {
+                  _showSnack(routeContext, 'Cleared copy history');
+                }
+              },
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   Future<void> _pasteFromClipboard(BuildContext context) async {
@@ -151,6 +209,13 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
     }
   }
 
+  void _onSearchChanged(String value) {
+    _controller.setSearchQuery(value);
+    if (_selectedIndex == 0 && value.trim().isNotEmpty) {
+      setState(() => _selectedIndex = 3); // Jump to Reference results
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -173,53 +238,110 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
           },
           home: Builder(
             builder: (scaffoldContext) {
+              final isDark = Theme.of(scaffoldContext).brightness == Brightness.dark;
               final destinations = <Widget>[
                 HomeScreen(
                   controller: _controller,
                   onCreateSnippet: () => _openEditor(scaffoldContext),
                   onPasteFromClipboard: () => _pasteFromClipboard(scaffoldContext),
                   onCopySnippet: (snippet) => _copySnippet(scaffoldContext, snippet),
-                  onEditSnippet: (snippet) => _openEditor(scaffoldContext, existing: snippet),
-                  onOpenLibrary: () => setState(() => _selectedIndex = 1),
+                  onEditSnippet: (snippet) =>
+                      _openEditor(scaffoldContext, existing: snippet),
+                  onOpenLibrary: () => setState(() => _selectedIndex = 3),
                 ),
+                LearnScreen(controller: _controller),
+                const QuizScreen(),
                 LibraryScreen(
                   controller: _controller,
                   onCreateSnippet: () => _openEditor(scaffoldContext),
                   onCopySnippet: (snippet) => _copySnippet(scaffoldContext, snippet),
-                  onEditSnippet: (snippet) => _openEditor(scaffoldContext, existing: snippet),
-                  onDeleteSnippet: (snippet) => _deleteSnippet(scaffoldContext, snippet),
+                  onEditSnippet: (snippet) =>
+                      _openEditor(scaffoldContext, existing: snippet),
+                  onDeleteSnippet: (snippet) =>
+                      _deleteSnippet(scaffoldContext, snippet),
                 ),
-                HistoryScreen(
+                BookmarksScreen(
                   controller: _controller,
-                  onRecopy: (entry) => _recopyEntry(scaffoldContext, entry),
-                  onClearHistory: () async {
-                    await _controller.clearHistory();
-                    if (scaffoldContext.mounted) {
-                      _showSnack(scaffoldContext, 'Cleared copy history');
-                    }
-                  },
-                ),
-                SettingsScreen(
-                  controller: _controller,
-                  onExportJson: () => _exportJson(scaffoldContext),
-                  onRestoreStarters: () async {
-                    await _controller.restoreStarterSnippets();
-                    if (scaffoldContext.mounted) {
-                      _showSnack(scaffoldContext, 'Restored starter snippets');
-                    }
-                  },
-                  onClearHistory: () async {
-                    await _controller.clearHistory();
-                    if (scaffoldContext.mounted) {
-                      _showSnack(scaffoldContext, 'Cleared copy history');
-                    }
-                  },
+                  onCopySnippet: (snippet) => _copySnippet(scaffoldContext, snippet),
+                  onEditSnippet: (snippet) =>
+                      _openEditor(scaffoldContext, existing: snippet),
+                  onOpenReference: () => setState(() => _selectedIndex = 3),
                 ),
               ];
 
               return Scaffold(
-                body: IndexedStack(index: _selectedIndex, children: destinations),
-                floatingActionButton: _selectedIndex < 2
+                body: SafeArea(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 14, 12, 8),
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'CopyWise',
+                                style: Theme.of(scaffoldContext)
+                                    .textTheme
+                                    .headlineMedium
+                                    ?.copyWith(fontWeight: FontWeight.w800),
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: isDark
+                                  ? 'Switch to light mode'
+                                  : 'Switch to dark mode',
+                              onPressed: _controller.toggleLightDark,
+                              icon: Icon(
+                                isDark
+                                    ? Icons.light_mode_outlined
+                                    : Icons.dark_mode_outlined,
+                              ),
+                            ),
+                            IconButton(
+                              tooltip: 'Copy history',
+                              onPressed: () => _openHistory(scaffoldContext),
+                              icon: const Icon(Icons.history_outlined),
+                            ),
+                            IconButton(
+                              tooltip: 'Settings',
+                              onPressed: () => _openSettings(scaffoldContext),
+                              icon: const Icon(Icons.settings_outlined),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                        child: TextField(
+                          controller: _searchController,
+                          onChanged: _onSearchChanged,
+                          decoration: InputDecoration(
+                            hintText: 'Search snippets, lessons, or bookmarks...',
+                            prefixIcon: const Icon(Icons.search),
+                            isDense: true,
+                            suffixIcon: _controller.searchQuery.isNotEmpty
+                                ? IconButton(
+                                    tooltip: 'Clear search',
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      _controller.setSearchQuery('');
+                                    },
+                                    icon: const Icon(Icons.close),
+                                  )
+                                : null,
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: IndexedStack(
+                          index: _selectedIndex,
+                          children: destinations,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                floatingActionButton: (_selectedIndex == 0 || _selectedIndex == 3)
                     ? FloatingActionButton.extended(
                         onPressed: () => _openEditor(scaffoldContext),
                         icon: const Icon(Icons.add),
@@ -228,27 +350,33 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
                     : null,
                 bottomNavigationBar: NavigationBar(
                   selectedIndex: _selectedIndex,
-                  onDestinationSelected: (index) => setState(() => _selectedIndex = index),
+                  onDestinationSelected: (index) =>
+                      setState(() => _selectedIndex = index),
                   destinations: const [
                     NavigationDestination(
-                      icon: Icon(Icons.home_outlined),
-                      selectedIcon: Icon(Icons.home),
-                      label: 'Home',
+                      icon: Icon(Icons.dashboard_outlined),
+                      selectedIcon: Icon(Icons.dashboard),
+                      label: 'Dashboard',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.collections_bookmark_outlined),
-                      selectedIcon: Icon(Icons.collections_bookmark),
-                      label: 'Library',
+                      icon: Icon(Icons.school_outlined),
+                      selectedIcon: Icon(Icons.school),
+                      label: 'Learn',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.history_outlined),
-                      selectedIcon: Icon(Icons.history),
-                      label: 'History',
+                      icon: Icon(Icons.quiz_outlined),
+                      selectedIcon: Icon(Icons.quiz),
+                      label: 'Quiz',
                     ),
                     NavigationDestination(
-                      icon: Icon(Icons.settings_outlined),
-                      selectedIcon: Icon(Icons.settings),
-                      label: 'Settings',
+                      icon: Icon(Icons.menu_book_outlined),
+                      selectedIcon: Icon(Icons.menu_book),
+                      label: 'Reference',
+                    ),
+                    NavigationDestination(
+                      icon: Icon(Icons.bookmark_outline),
+                      selectedIcon: Icon(Icons.bookmark),
+                      label: 'Bookmarks',
                     ),
                   ],
                 ),

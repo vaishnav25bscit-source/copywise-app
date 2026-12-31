@@ -1,0 +1,110 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../providers/copywise_controller.dart';
+import '../services/learning_data.dart';
+import '../widgets/empty_state.dart';
+
+class LearnScreen extends StatelessWidget {
+  const LearnScreen({
+    super.key,
+    required this.controller,
+  });
+
+  final CopyWiseController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final query = controller.searchQuery.trim().toLowerCase();
+    final lessons = kLearnLessons.where((lesson) {
+      if (query.isEmpty) return true;
+      return lesson.title.toLowerCase().contains(query) ||
+          lesson.category.toLowerCase().contains(query) ||
+          lesson.summary.toLowerCase().contains(query) ||
+          lesson.body.toLowerCase().contains(query);
+    }).toList();
+
+    final colors = Theme.of(context).colorScheme;
+
+    if (lessons.isEmpty) {
+      return const EmptyState(
+        icon: Icons.school_outlined,
+        title: 'No matching lessons',
+        subtitle: 'Clear the top search bar to browse all CopyWise guides.',
+      );
+    }
+
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
+      itemCount: lessons.length,
+      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      itemBuilder: (context, index) {
+        final lesson = lessons[index];
+        final bookmarked = controller.isLessonBookmarked(lesson.id);
+
+        return Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        color: colors.primaryContainer.withAlpha(120),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(lesson.icon, size: 18, color: colors.primary),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            lesson.title,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          Text(
+                            '${lesson.category} • ${lesson.readTime} read',
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: bookmarked ? 'Remove bookmark' : 'Bookmark lesson',
+                      onPressed: () => controller.toggleLessonBookmark(lesson.id),
+                      icon: Icon(
+                        bookmarked ? Icons.bookmark : Icons.bookmark_outline,
+                        color: bookmarked ? colors.primary : colors.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  lesson.summary,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  lesson.body,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -4,7 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('CopyWise shell renders navigation destinations', (tester) async {
+  testWidgets('CopyWise renders 5 bottom tabs, top search bar, and disclaimer',
+      (tester) async {
     SharedPreferences.setMockInitialValues({});
     final controller = CopyWiseController();
     await controller.load();
@@ -13,16 +14,18 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('CopyWise'), findsOneWidget);
+    expect(find.text('Search snippets, lessons, or bookmarks...'), findsOneWidget);
     expect(find.text('Educational use only, not legal advice.'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Library'), findsOneWidget);
-    expect(find.text('History'), findsOneWidget);
-    expect(find.text('Settings'), findsOneWidget);
 
-    await tester.tap(find.text('Settings'));
+    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.text('Learn'), findsOneWidget);
+    expect(find.text('Quiz'), findsOneWidget);
+    expect(find.text('Reference'), findsOneWidget);
+    expect(find.text('Bookmarks'), findsOneWidget);
+
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     expect(find.text('Text size'), findsOneWidget);
     expect(find.text('Disclaimer'), findsOneWidget);
-    expect(find.text('Educational use only, not legal advice.'), findsOneWidget);
   });
 }
