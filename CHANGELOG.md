@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3eb1acb] - 2026-12-31 12:33:00 IST
+
+- **Progression**: `de5c917` --> `f0d53eb` --> `3eb1acb`
+- **Old Commit Hash**: `de5c917`
+- **New Commit Hash**: `3eb1acb`
+- **Timestamp (IST)**: `2026-12-31 12:33:00 IST`
+- **Commit Message**: `feat(quiz): add scenario questions, type filters, and review missed mode`
+
+### Progression Summary
+Added two real-world scenario questions (CC BY 4.0 slides and unlicensed GitHub repo) to assets/data/quiz.json and learning_data.dart.
+Added MCQ / SCENARIO badges and filter chips (All, MCQ, Scenario) on QuizScreen.
+Added Review missed toggle chip showing only incorrectly answered questions alongside instant explanations, score, best score, and missed count.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [de5c917] - 2026-12-31 12:31:00 IST
 
 - **Progression**: `98ad724` --> `f54080d` --> `de5c917`
