@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3ad6031] - 2026-12-31 11:50:00 IST
+
+- **Progression**: `b116cb4` --> `b9a7e65` --> `3ad6031`
+- **Old Commit Hash**: `b116cb4`
+- **New Commit Hash**: `3ad6031`
+- **Timestamp (IST)**: `2026-12-31 11:50:00 IST`
+- **Commit Message**: `feat(auth): add LocalAccount model, validators, and offline AuthService`
+
+### Progression Summary
+Added LocalAccount model with JSON serialization under lib/src/models/local_account.dart.
+Added displayName, email, password (min 6 chars), and confirmPassword validators to CopyWiseValidators.
+Created offline-only AuthService storing accounts in shared_preferences JSON with random salt and password hashing.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [b116cb4] - 2026-12-31 11:42:00 IST
 
 - **Progression**: `9447667` --> `c41982c` --> `b116cb4`
