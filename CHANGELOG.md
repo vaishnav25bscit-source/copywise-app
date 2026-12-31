@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [926f7dd] - 2026-12-31 11:27:00 IST
+
+- **Progression**: `1472f44` --> `2c3ea29` --> `926f7dd`
+- **Old Commit Hash**: `1472f44`
+- **New Commit Hash**: `926f7dd`
+- **Timestamp (IST)**: `2026-12-31 11:27:00 IST`
+- **Commit Message**: `feat(nav): set up 5 bottom tabs and persistent top search bar`
+
+### Progression Summary
+Updated CopyWiseApp with 5 bottom navigation tabs: Dashboard, Learn, Quiz, Reference, and Bookmarks.
+Added a persistent top header (brand title, light/dark toggle, History, Settings) and shared top search bar.
+Added LearnScreen, QuizScreen, and BookmarksScreen, and streamlined HomeScreen and LibraryScreen.
+Updated widget_test.dart to assert all 5 bottom tabs, top search bar, Settings modal, and disclaimer.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [1472f44] - 2026-12-31 11:26:00 IST
 
 - **Progression**: `96b25ee` --> `a36b067` --> `1472f44`
