@@ -201,4 +201,16 @@ const List<QuizQuestion> kQuizQuestions = [
     correctIndex: 2,
     explanation: 'Keep sensitive secrets and credentials in a dedicated password manager.',
   ),
+  QuizQuestion(
+    id: 'q5',
+    question: "Why should you always add proper attribution when reusing someone else's work?",
+    options: [
+      'To make the text longer',
+      'To credit the original creator and follow copyright ethics',
+      'To hide where the idea came from',
+      'It is never needed for educational projects',
+    ],
+    correctIndex: 1,
+    explanation: 'Proper citation credits the creator and helps avoid plagiarism.',
+  ),
 ];

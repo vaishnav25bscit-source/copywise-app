@@ -12,6 +12,8 @@ import 'screens/quiz_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/snippet_editor_screen.dart';
 import 'theme/app_theme.dart';
+import 'widgets/checklist_sheet.dart';
+import 'widgets/citation_help_sheet.dart';
 import 'widgets/template_fill_sheet.dart';
 
 class CopyWiseApp extends StatefulWidget {
@@ -248,6 +250,10 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
                   onEditSnippet: (snippet) =>
                       _openEditor(scaffoldContext, existing: snippet),
                   onOpenLibrary: () => setState(() => _selectedIndex = 3),
+                  onResumeLastLesson: () => setState(() => _selectedIndex = 1),
+                  onStartQuickQuiz: () => setState(() => _selectedIndex = 2),
+                  onOpenChecklist: () => showChecklistSheet(scaffoldContext),
+                  onOpenCitationHelp: () => showCitationHelpSheet(scaffoldContext),
                 ),
                 LearnScreen(controller: _controller),
                 QuizScreen(controller: _controller),

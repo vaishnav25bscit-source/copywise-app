@@ -15,6 +15,10 @@ class HomeScreen extends StatelessWidget {
     required this.onCopySnippet,
     required this.onEditSnippet,
     required this.onOpenLibrary,
+    required this.onResumeLastLesson,
+    required this.onStartQuickQuiz,
+    required this.onOpenChecklist,
+    required this.onOpenCitationHelp,
   });
 
   final CopyWiseController controller;
@@ -23,6 +27,10 @@ class HomeScreen extends StatelessWidget {
   final ValueChanged<Snippet> onCopySnippet;
   final ValueChanged<Snippet> onEditSnippet;
   final VoidCallback onOpenLibrary;
+  final VoidCallback onResumeLastLesson;
+  final VoidCallback onStartQuickQuiz;
+  final VoidCallback onOpenChecklist;
+  final VoidCallback onOpenCitationHelp;
 
   @override
   Widget build(BuildContext context) {
@@ -214,6 +222,53 @@ class HomeScreen extends StatelessWidget {
                   value: '${controller.savedBookmarksCount}',
                   icon: Icons.bookmark_outline,
                   accent: const Color(0xFF8B5CF6),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Text(
+            'Quick actions',
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w800,
+                ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  onPressed: onResumeLastLesson,
+                  icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                  label: const Text('Resume lesson'),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  onPressed: onStartQuickQuiz,
+                  icon: const Icon(Icons.quiz_outlined, size: 18),
+                  label: const Text('Quick 5-Q quiz'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: onOpenChecklist,
+                  icon: const Icon(Icons.checklist_rounded, size: 18),
+                  label: const Text('Checklist'),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: onOpenCitationHelp,
+                  icon: const Icon(Icons.format_quote_rounded, size: 18),
+                  label: const Text('Citation help'),
                 ),
               ),
             ],

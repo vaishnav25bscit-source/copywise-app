@@ -20,6 +20,10 @@ void main() {
     expect(find.text('Avg quiz score'), findsOneWidget);
     expect(find.text('Daily study streak'), findsOneWidget);
     expect(find.text('Saved bookmarks'), findsOneWidget);
+    expect(find.text('Resume lesson'), findsOneWidget);
+    expect(find.text('Quick 5-Q quiz'), findsOneWidget);
+    expect(find.text('Checklist'), findsOneWidget);
+    expect(find.text('Citation help'), findsOneWidget);
     expect(find.text('Search snippets, lessons, or bookmarks...'), findsOneWidget);
     expect(find.text('Educational use only, not legal advice.'), findsOneWidget);
 
