@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [28697b8] - 2026-12-31 13:03:00 IST
+
+- **Progression**: `193a2c2` --> `cd9b499` --> `28697b8`
+- **Old Commit Hash**: `193a2c2`
+- **New Commit Hash**: `28697b8`
+- **Timestamp (IST)**: `2026-12-31 13:03:00 IST`
+- **Commit Message**: `chore(android): add adaptive icon, splash screen, minimal permissions, and release config`
+
+### Progression Summary
+Added Android adaptive launcher icon vector drawables (ic_launcher_background, ic_launcher_foreground, mipmap-anydpi-v26) and branded colors.xml.
+Configured native launch splash screens (launch_background.xml & drawable-v21) using CopyWise's indigo brand palette and emblem.
+Hardened AndroidManifest.xml with minimal permissions (removed INTERNET, disabled auto-backup and cleartext traffic) and enabled ProGuard/resource shrinking in build.gradle.kts.
+Added dist/README.md documenting the standalone release APK build command (Flutter SDK is not installed on PATH in this environment).
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [193a2c2] - 2026-12-31 13:00:00 IST
 
 - **Progression**: `d8ba135` --> `f6d23ba` --> `193a2c2`
