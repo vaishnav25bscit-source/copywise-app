@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1472f44] - 2026-12-31 11:26:00 IST
+
+- **Progression**: `96b25ee` --> `a36b067` --> `1472f44`
+- **Old Commit Hash**: `96b25ee`
+- **New Commit Hash**: `1472f44`
+- **Timestamp (IST)**: `2026-12-31 11:26:00 IST`
+- **Commit Message**: `feat(learn): add offline lessons, quiz data, and persisted lesson bookmarks`
+
+### Progression Summary
+Added learning_data.dart with 5 offline CopyWise lessons and 4 practice quiz questions with explanations.
+Added bookmarked lesson persistence in StorageService using shared_preferences.
+Added toggleLessonBookmark and isLessonBookmarked helpers in CopyWiseController.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [96b25ee] - 2026-12-31 11:24:00 IST
 
 - **Progression**: `fadfee3` --> `a434b8f` --> `96b25ee`
