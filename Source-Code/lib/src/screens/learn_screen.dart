@@ -39,6 +39,7 @@ class LearnScreen extends StatelessWidget {
       itemBuilder: (context, index) {
         final lesson = lessons[index];
         final bookmarked = controller.isLessonBookmarked(lesson.id);
+        final completed = controller.isLessonCompleted(lesson.id);
 
         return Card(
           margin: EdgeInsets.zero,
@@ -98,6 +99,22 @@ class LearnScreen extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         color: colors.onSurfaceVariant,
                       ),
+                ),
+                const SizedBox(height: 12),
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: FilterChip(
+                    selected: completed,
+                    onSelected: (_) => controller.toggleLessonCompleted(lesson.id),
+                    avatar: Icon(
+                      completed
+                          ? Icons.check_circle_rounded
+                          : Icons.radio_button_unchecked,
+                      size: 18,
+                      color: completed ? colors.primary : colors.onSurfaceVariant,
+                    ),
+                    label: Text(completed ? 'Completed' : 'Mark complete'),
+                  ),
                 ),
               ],
             ),

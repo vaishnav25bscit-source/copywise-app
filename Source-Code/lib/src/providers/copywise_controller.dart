@@ -42,6 +42,7 @@ class CopyWiseController extends ChangeNotifier {
   List<Snippet> _snippets = [];
   List<CopyHistoryEntry> _history = [];
   Set<String> _bookmarkedLessonIds = {};
+  Set<String> _completedLessonIds = {};
   int _bestQuizScore = 0;
   int _lastQuizScore = 0;
   int _quizAttempts = 0;
@@ -67,6 +68,37 @@ class CopyWiseController extends ChangeNotifier {
   String get searchQuery => _searchQuery;
   SnippetCategory? get selectedCategory => _selectedCategory;
   Set<String> get bookmarkedLessonIds => Set.unmodifiable(_bookmarkedLessonIds);
+  Set<String> get completedLessonIds => Set.unmodifiable(_completedLessonIds);
+
+  String get studentDisplayName {
+    final accountName = _activeAccount?.displayName.trim() ?? '';
+    if (accountName.isNotEmpty) return accountName;
+    final profileName = _userProfile.displayName.trim();
+    if (profileName.isNotEmpty) return profileName;
+    return 'CopyWise Learner';
+  }
+
+  String get studentInitials {
+    final parts = studentDisplayName
+        .split(RegExp(r'\s+'))
+        .where((p) => p.isNotEmpty)
+        .toList();
+    if (parts.isEmpty) return 'CW';
+    if (parts.length == 1) return parts.first.substring(0, 1).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+  int get completedLessonsCount =>
+      _lessons.where((l) => _completedLessonIds.contains(l.id)).length;
+
+  /// Overall copyright course progress (lessons completed + quiz attempted).
+  double get courseProgress {
+    final totalUnits = _lessons.length + 1;
+    if (totalUnits <= 0) return 0;
+    final completedUnits =
+        completedLessonsCount + (_quizAttempts > 0 ? 1 : 0);
+    return (completedUnits / totalUnits).clamp(0.0, 1.0);
+  }
 
   List<Snippet> get allSnippets => List.unmodifiable(_snippets);
   List<CopyHistoryEntry> get history => List.unmodifiable(_history);
@@ -112,6 +144,7 @@ class CopyWiseController extends ChangeNotifier {
     _snippets = await _storage.loadSnippets();
     _history = await _storage.loadHistory();
     _bookmarkedLessonIds = await _storage.loadBookmarkedLessons();
+    _completedLessonIds = await _storage.loadCompletedLessons();
     final quizStats = await _storage.loadQuizStats();
     _bestQuizScore = quizStats['bestScore'] ?? 0;
     _lastQuizScore = quizStats['lastScore'] ?? 0;
@@ -264,6 +297,19 @@ class CopyWiseController extends ChangeNotifier {
     _bookmarkedLessonIds = next;
     notifyListeners();
     await _storage.saveBookmarkedLessons(_bookmarkedLessonIds);
+  }
+
+  bool isLessonCompleted(String lessonId) =>
+      _completedLessonIds.contains(lessonId);
+
+  Future<void> toggleLessonCompleted(String lessonId) async {
+    final next = Set<String>.from(_completedLessonIds);
+    if (!next.add(lessonId)) {
+      next.remove(lessonId);
+    }
+    _completedLessonIds = next;
+    notifyListeners();
+    await _storage.saveCompletedLessons(_completedLessonIds);
   }
 
   Future<Snippet> addSnippet({

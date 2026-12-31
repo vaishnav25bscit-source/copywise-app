@@ -29,10 +29,91 @@ class HomeScreen extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final pinned = controller.pinnedSnippets;
     final recent = controller.recentSnippets.take(3).toList();
+    final progress = controller.courseProgress;
+    final progressPercent = (progress * 100).round();
+    final completedLessons = controller.completedLessonsCount;
+    final totalLessons = controller.lessons.length;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 100),
       children: [
+        Card(
+          margin: EdgeInsets.zero,
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: colors.primaryContainer,
+                      foregroundColor: colors.onPrimaryContainer,
+                      child: Text(
+                        controller.studentInitials,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w800,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Welcome back,',
+                            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                  color: colors.onSurfaceVariant,
+                                ),
+                          ),
+                          Text(
+                            controller.studentDisplayName,
+                            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Text(
+                      '$progressPercent%',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            color: colors.primary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  'Copyright course progress',
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+                const SizedBox(height: 8),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 8,
+                    backgroundColor: colors.surfaceContainerHighest,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  '$completedLessons of $totalLessons lessons completed'
+                  ' • Quiz: ${controller.quizAttempts > 0 ? "Done" : "Not started"}',
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: colors.onSurfaceVariant,
+                      ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 16),
         Container(
           padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(

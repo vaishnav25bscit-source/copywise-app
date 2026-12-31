@@ -20,6 +20,7 @@ class StorageService {
   static const _themeKey = 'copywise_theme_mode_v1';
   static const _fontScaleKey = 'copywise_font_scale_v1';
   static const _bookmarksKey = 'copywise_bookmarked_lessons_v1';
+  static const _completedLessonsKey = 'copywise_completed_lessons_v1';
   static const _quizStatsKey = 'copywise_quiz_stats_v1';
   static const _guestModeKey = 'copywise_guest_mode_v1';
 
@@ -126,6 +127,16 @@ class StorageService {
   Future<void> saveBookmarkedLessons(Set<String> ids) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_bookmarksKey, ids.toList(growable: false));
+  }
+
+  Future<Set<String>> loadCompletedLessons() async {
+    final prefs = await SharedPreferences.getInstance();
+    return (prefs.getStringList(_completedLessonsKey) ?? const []).toSet();
+  }
+
+  Future<void> saveCompletedLessons(Set<String> ids) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_completedLessonsKey, ids.toList(growable: false));
   }
 
   Future<Map<String, int>> loadQuizStats() async {
