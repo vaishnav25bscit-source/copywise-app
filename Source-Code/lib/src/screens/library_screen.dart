@@ -22,9 +22,17 @@ class LibraryScreen extends StatelessWidget {
   final ValueChanged<Snippet> onEditSnippet;
   final ValueChanged<Snippet> onDeleteSnippet;
 
+  static const List<String> _statusTags = [
+    'All',
+    'SAFE',
+    'CHECK LICENSE',
+    'NEEDS PERMISSION',
+  ];
+
   @override
   Widget build(BuildContext context) {
     final items = controller.filteredSnippets;
+    final colors = Theme.of(context).colorScheme;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -34,13 +42,38 @@ class LibraryScreen extends StatelessWidget {
           selected: controller.selectedCategory,
           onSelected: controller.setSelectedCategory,
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            children: [
+              for (final tag in _statusTags) ...[
+                ChoiceChip(
+                  label: Text(tag),
+                  selected: controller.selectedStatusTag == tag,
+                  onSelected: (_) => controller.setSelectedStatusTag(tag),
+                ),
+                const SizedBox(width: 8),
+              ],
+            ],
+          ),
+        ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 20, 4),
+          child: Text(
+            '${items.length} ${items.length == 1 ? 'card' : 'cards'}',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+          ),
+        ),
         Expanded(
           child: items.isEmpty
               ? EmptyState(
                   icon: Icons.search_off_rounded,
-                  title: 'No matching snippets',
-                  subtitle: 'Try a different search term or add a new snippet.',
+                  title: 'No matching cards',
+                  subtitle: 'Try a different topic/status filter or add a new snippet.',
                   actionLabel: 'New snippet',
                   onAction: onCreateSnippet,
                 )

@@ -57,6 +57,8 @@ class CopyWiseController extends ChangeNotifier {
   bool _isLoaded = false;
 
   String _searchQuery = '';
+  String _selectedLessonTopic = 'All';
+  String _selectedStatusTag = 'All';
   SnippetCategory? _selectedCategory;
 
   bool get isLoaded => _isLoaded;
@@ -82,7 +84,31 @@ class CopyWiseController extends ChangeNotifier {
   ThemeMode get themeMode => _themeMode;
   double get fontScale => _fontScale;
   String get searchQuery => _searchQuery;
+  String get selectedLessonTopic => _selectedLessonTopic;
+  String get selectedStatusTag => _selectedStatusTag;
   SnippetCategory? get selectedCategory => _selectedCategory;
+
+  List<String> get lessonTopics {
+    final seen = <String>{'All'};
+    for (final lesson in _lessons) {
+      seen.add(lesson.category);
+    }
+    return seen.toList(growable: false);
+  }
+
+  List<LearnLesson> get filteredLessons {
+    final query = _searchQuery.trim().toLowerCase();
+    return _lessons.where((lesson) {
+      final matchesTopic = _selectedLessonTopic == 'All' ||
+          lesson.category == _selectedLessonTopic;
+      final matchesQuery = query.isEmpty ||
+          lesson.title.toLowerCase().contains(query) ||
+          lesson.category.toLowerCase().contains(query) ||
+          lesson.summary.toLowerCase().contains(query) ||
+          lesson.body.toLowerCase().contains(query);
+      return matchesTopic && matchesQuery;
+    }).toList(growable: false);
+  }
   Set<String> get bookmarkedLessonIds => Set.unmodifiable(_bookmarkedLessonIds);
   Set<String> get completedLessonIds => Set.unmodifiable(_completedLessonIds);
   Set<String> get checkedChecklistIds => Set.unmodifiable(_checkedChecklistIds);
@@ -167,11 +193,14 @@ class CopyWiseController extends ChangeNotifier {
     final filtered = _snippets.where((snippet) {
       final matchesCategory =
           _selectedCategory == null || snippet.category == _selectedCategory;
+      final matchesStatus = _selectedStatusTag == 'All' ||
+          snippet.title.toUpperCase().contains('[$_selectedStatusTag]') ||
+          snippet.content.toUpperCase().contains('STATUS: $_selectedStatusTag');
       final matchesQuery = query.isEmpty ||
           snippet.title.toLowerCase().contains(query) ||
           snippet.content.toLowerCase().contains(query) ||
           snippet.category.label.toLowerCase().contains(query);
-      return matchesCategory && matchesQuery;
+      return matchesCategory && matchesStatus && matchesQuery;
     }).toList();
 
     filtered.sort((a, b) {
@@ -339,6 +368,16 @@ class CopyWiseController extends ChangeNotifier {
 
   void setSearchQuery(String query) {
     _searchQuery = query;
+    notifyListeners();
+  }
+
+  void setSelectedLessonTopic(String topic) {
+    _selectedLessonTopic = topic;
+    notifyListeners();
+  }
+
+  void setSelectedStatusTag(String tag) {
+    _selectedStatusTag = tag;
     notifyListeners();
   }
 
