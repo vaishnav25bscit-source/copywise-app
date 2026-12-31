@@ -46,5 +46,85 @@
     "category": "general",
     "isPinned": false,
     "copyCount": 3
+  },
+  {
+    "id": "ex-code-mit",
+    "title": "[CHECK LICENSE] MIT-Licensed Code Helper",
+    "content": "Type: Code | Status: CHECK LICENSE\nUsing a helper function from an MIT-licensed GitHub repo in your college app. Keep the original copyright notice and MIT license text in your project.",
+    "category": "code",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-code-own",
+    "title": "[SAFE] Your Own Lab Algorithm",
+    "content": "Type: Code | Status: SAFE\nCode you wrote independently for a data structures assignment. You own the expression automatically once saved.",
+    "category": "code",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-code-closed",
+    "title": "[NEEDS PERMISSION] Private Classmate Repo",
+    "content": "Type: Code | Status: NEEDS PERMISSION\nA GitHub repo with no license file is 'all rights reserved' by default. Ask the author before copying their code into your project.",
+    "category": "code",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-slides-cc0",
+    "title": "[SAFE] CC0 Presentation Background",
+    "content": "Type: Slides | Status: SAFE\nUsing a CC0 public-domain geometric background on your seminar slide deck. Free to copy, edit, and present without restriction.",
+    "category": "general",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-slides-ccby",
+    "title": "[CHECK LICENSE] CC BY Chart in Slides",
+    "content": "Type: Slides | Status: CHECK LICENSE\nEmbedding an infographic licensed under CC BY 4.0 in a presentation. Add creator name, title, source link, and license note on the slide.",
+    "category": "general",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-slides-textbook",
+    "title": "[NEEDS PERMISSION] Full Textbook Slide Pack",
+    "content": "Type: Slides | Status: NEEDS PERMISSION\nUploading a publisher's full commercial slide deck to a public student drive. Ask permission or link students to the official source.",
+    "category": "general",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-image-photo",
+    "title": "[SAFE] Original Campus Photo You Took",
+    "content": "Type: Image | Status: SAFE\nA photo you personally snapped on campus for your club poster. Be mindful of people's privacy, but you own the copyright to the photo.",
+    "category": "social",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-image-stock",
+    "title": "[NEEDS PERMISSION] Watermarked Stock Image",
+    "content": "Type: Image | Status: NEEDS PERMISSION\nRemoving a watermark or grabbing a paid stock photo from search results for a brochure. Buy a license or choose a verified CC0/CC BY image.",
+    "category": "social",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-ai-outline",
+    "title": "[CHECK LICENSE] AI-Drafted Study Outline",
+    "content": "Type: AI Draft | Status: CHECK LICENSE\nUsing an AI tool to brainstorm an outline and rewriting it in your own words. Always review the AI tool's terms and your college's AI disclosure rules.",
+    "category": "prompts",
+    "isPinned": false,
+    "copyCount": 0
+  },
+  {
+    "id": "ex-ai-style",
+    "title": "[NEEDS PERMISSION] AI Copy of Living Artist",
+    "content": "Type: AI Draft | Status: NEEDS PERMISSION\nGenerating an image designed to mimic a copyrighted poster or trademarked mascot for a public event. Use original concepts or ask permission.",
+    "category": "prompts",
+    "isPinned": false,
+    "copyCount": 0
   }
 ]
