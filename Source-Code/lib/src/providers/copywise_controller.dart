@@ -25,6 +25,7 @@ class CopyWiseController extends ChangeNotifier {
 
   List<Snippet> _snippets = [];
   List<CopyHistoryEntry> _history = [];
+  Set<String> _bookmarkedLessonIds = {};
   ThemeMode _themeMode = ThemeMode.system;
   double _fontScale = 1.0;
   bool _isLoaded = false;
@@ -37,6 +38,7 @@ class CopyWiseController extends ChangeNotifier {
   double get fontScale => _fontScale;
   String get searchQuery => _searchQuery;
   SnippetCategory? get selectedCategory => _selectedCategory;
+  Set<String> get bookmarkedLessonIds => Set.unmodifiable(_bookmarkedLessonIds);
 
   List<Snippet> get allSnippets => List.unmodifiable(_snippets);
   List<CopyHistoryEntry> get history => List.unmodifiable(_history);
@@ -75,6 +77,7 @@ class CopyWiseController extends ChangeNotifier {
   Future<void> load() async {
     _snippets = await _storage.loadSnippets();
     _history = await _storage.loadHistory();
+    _bookmarkedLessonIds = await _storage.loadBookmarkedLessons();
     _themeMode = await _storage.loadThemeMode();
     _fontScale = await _storage.loadFontScale();
     _isLoaded = true;
@@ -106,6 +109,19 @@ class CopyWiseController extends ChangeNotifier {
     _fontScale = scale.clamp(minFontScale, maxFontScale).toDouble();
     notifyListeners();
     await _storage.saveFontScale(_fontScale);
+  }
+
+  bool isLessonBookmarked(String lessonId) =>
+      _bookmarkedLessonIds.contains(lessonId);
+
+  Future<void> toggleLessonBookmark(String lessonId) async {
+    final next = Set<String>.from(_bookmarkedLessonIds);
+    if (!next.add(lessonId)) {
+      next.remove(lessonId);
+    }
+    _bookmarkedLessonIds = next;
+    notifyListeners();
+    await _storage.saveBookmarkedLessons(_bookmarkedLessonIds);
   }
 
   Future<Snippet> addSnippet({
