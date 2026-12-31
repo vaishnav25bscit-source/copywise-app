@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../providers/copywise_controller.dart';
 import '../widgets/empty_state.dart';
+import '../widgets/glossary_text.dart';
 
 class LearnScreen extends StatelessWidget {
   const LearnScreen({
@@ -118,8 +119,8 @@ class LearnScreen extends StatelessWidget {
                                     ),
                               ),
                               const SizedBox(height: 6),
-                              Text(
-                                lesson.body,
+                              GlossaryText(
+                                text: lesson.body,
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                                       color: colors.onSurfaceVariant,
                                     ),
