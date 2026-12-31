@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [78c3694] - 2026-12-31 12:06:00 IST
+
+- **Progression**: `7fe6ea8` --> `cee9561` --> `78c3694`
+- **Old Commit Hash**: `7fe6ea8`
+- **New Commit Hash**: `78c3694`
+- **Timestamp (IST)**: `2026-12-31 12:06:00 IST`
+- **Commit Message**: `feat(dashboard): add welcome greeting, student avatar, and copyright course progress bar`
+
+### Progression Summary
+Added persisted completedLessonIds in StorageService and computed studentDisplayName, studentInitials, and courseProgress in CopyWiseController.
+Added a Welcome back greeting card with the student's initials avatar and Copyright course progress bar on HomeScreen.
+Added a Mark complete / Completed chip on every lesson card in LearnScreen so users can advance course progress.
+Updated widget_test.dart to assert the welcome greeting and course progress bar on the Dashboard.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [7fe6ea8] - 2026-12-31 12:03:00 IST
 
 - **Progression**: `5779c62` --> `2407a88` --> `7fe6ea8`
