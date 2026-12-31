@@ -1,0 +1,206 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../models/snippet.dart';
+import '../providers/copywise_controller.dart';
+import '../widgets/empty_state.dart';
+import '../widgets/snippet_card.dart';
+import '../widgets/stat_tile.dart';
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({
+    super.key,
+    required this.controller,
+    required this.onCreateSnippet,
+    required this.onPasteFromClipboard,
+    required this.onCopySnippet,
+    required this.onEditSnippet,
+    required this.onOpenLibrary,
+  });
+
+  final CopyWiseController controller;
+  final VoidCallback onCreateSnippet;
+  final VoidCallback onPasteFromClipboard;
+  final ValueChanged<Snippet> onCopySnippet;
+  final ValueChanged<Snippet> onEditSnippet;
+  final VoidCallback onOpenLibrary;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final pinned = controller.pinnedSnippets;
+    final recent = controller.recentSnippets.take(3).toList();
+
+    return SafeArea(
+      child: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 100),
+        children: [
+          Row(
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'CopyWise',
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                  ),
+                  Text(
+                    'Offline snippet & clipboard vault',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: colors.onSurfaceVariant,
+                        ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.all(22),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [colors.primary, colors.tertiary],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+              borderRadius: BorderRadius.circular(24),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'READY TO COPY',
+                  style: TextStyle(
+                    color: Colors.white70,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 0.8,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                const Text(
+                  'Save once. Reuse in one tap.',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: onCreateSnippet,
+                      style: FilledButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: colors.primary,
+                      ),
+                      icon: const Icon(Icons.add),
+                      label: const Text('New snippet'),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: onPasteFromClipboard,
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: Colors.white,
+                        side: const BorderSide(color: Colors.white70),
+                      ),
+                      icon: const Icon(Icons.content_paste_go),
+                      label: const Text('Paste clipboard'),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(
+                child: StatTile(
+                  label: 'Snippets',
+                  value: '${controller.allSnippets.length}',
+                  icon: Icons.collections_bookmark_outlined,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: StatTile(
+                  label: 'Pinned',
+                  value: '${pinned.length}',
+                  icon: Icons.push_pin_outlined,
+                  accent: const Color(0xFFF59E0B),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: StatTile(
+                  label: 'Copies',
+                  value: '${controller.totalCopies}',
+                  icon: Icons.copy_rounded,
+                  accent: const Color(0xFF10B981),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              Text(
+                'Pinned snippets',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w800,
+                    ),
+              ),
+              const Spacer(),
+              TextButton(
+                onPressed: onOpenLibrary,
+                child: const Text('See all'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (pinned.isEmpty)
+            EmptyState(
+              icon: Icons.push_pin_outlined,
+              title: 'No pinned snippets yet',
+              subtitle: 'Pin your favorite snippets to access them right from Home.',
+              actionLabel: 'Browse library',
+              onAction: onOpenLibrary,
+            )
+          else
+            for (final snippet in pinned.take(4)) ...[
+              SnippetCard(
+                snippet: snippet,
+                onCopy: () => onCopySnippet(snippet),
+                onTogglePin: () => controller.togglePin(snippet.id),
+                onEdit: () => onEditSnippet(snippet),
+              ),
+              const SizedBox(height: 12),
+            ],
+          if (pinned.isEmpty && recent.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(
+              'Recently updated',
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+            ),
+            const SizedBox(height: 8),
+            for (final snippet in recent) ...[
+              SnippetCard(
+                snippet: snippet,
+                onCopy: () => onCopySnippet(snippet),
+                onTogglePin: () => controller.togglePin(snippet.id),
+                onEdit: () => onEditSnippet(snippet),
+              ),
+              const SizedBox(height: 12),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
