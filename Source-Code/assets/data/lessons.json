@@ -9,6 +9,42 @@
     "readTime": "3 min"
   },
   {
+    "id": "lesson-originality",
+    "title": "Originality in Student Work",
+    "category": "Copyright",
+    "summary": "Your work must be independently created with a spark of creativity to earn protection.",
+    "body": "College example: Two classmates both write a lab report on sorting algorithms. As long as each writes their own explanation, diagrams, and code without copying the other, both reports are original and separately protected. Simply re-typing a textbook definition word-for-word is not original.",
+    "iconKey": "shield",
+    "readTime": "2 min"
+  },
+  {
+    "id": "lesson-fixation",
+    "title": "Fixation: Ideas Must Be Saved",
+    "category": "Copyright",
+    "summary": "Copyright begins only after an idea is recorded in a lasting physical or digital form.",
+    "body": "College example: Pitching a project idea out loud in the cafeteria is not yet fixed. The moment you type the outline in a doc, sketch the UI in your notebook, save your Flutter code, or record the presentation video, it is fixed — and automatic copyright protection starts.",
+    "iconKey": "data_object",
+    "readTime": "2 min"
+  },
+  {
+    "id": "lesson-exclusive-rights",
+    "title": "Exclusive Rights of Creators",
+    "category": "Copyright",
+    "summary": "Creators decide who can copy, share, adapt, display, or perform their work.",
+    "body": "College example: When you design an original poster for your college tech fest, you hold the exclusive right to print copies, post it online, or allow edits. If another club wants to remix your poster for a different event, they should ask your permission first.",
+    "iconKey": "label",
+    "readTime": "2 min"
+  },
+  {
+    "id": "lesson-moral-rights",
+    "title": "Moral Rights & Proper Credit",
+    "category": "Copyright",
+    "summary": "Protects a creator's right to be named as author and prevent harmful distortion.",
+    "body": "College example: You wrote the opening poem for the college magazine. Moral rights mean your name should stay attached as the author (attribution) and nobody should alter your poem in a way that damages your reputation (integrity). Educational use only, not legal advice.",
+    "iconKey": "bookmark",
+    "readTime": "2 min"
+  },
+  {
     "id": "lesson-placeholders",
     "title": "Using {{placeholder}} Templates",
     "category": "Templates",
