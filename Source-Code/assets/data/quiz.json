@@ -53,5 +53,29 @@
     ],
     "correctIndex": 1,
     "explanation": "Proper citation credits the creator and helps avoid plagiarism."
+  },
+  {
+    "id": "q6",
+    "question": "Scenario: You find a diagram online with a CC BY 4.0 license and put it in your college slides. What must you do?",
+    "options": [
+      "Nothing, all online diagrams are free to reuse",
+      "Credit the creator, title, source link, and CC BY 4.0 license",
+      "Remove the author's watermark so the slide looks clean",
+      "Wait 10 years before presenting it"
+    ],
+    "correctIndex": 1,
+    "explanation": "CC BY allows reuse in presentations as long as you give proper attribution to the creator and license."
+  },
+  {
+    "id": "q7",
+    "question": "Scenario: A classmate posts their assignment code on GitHub with no license file. Can you copy it into your app?",
+    "options": [
+      "Yes, public GitHub code is always public domain",
+      "No — without a license, it is protected by default; ask permission first",
+      "Yes, if you rename the variables",
+      "Yes, as long as you submit it before them"
+    ],
+    "correctIndex": 1,
+    "explanation": "Code published without a license remains 'all rights reserved' by default, so you need the author's permission."
   }
 ]
