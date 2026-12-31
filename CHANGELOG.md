@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d3bfa2a] - 2026-12-31 12:08:00 IST
+
+- **Progression**: `78c3694` --> `933c393` --> `d3bfa2a`
+- **Old Commit Hash**: `78c3694`
+- **New Commit Hash**: `d3bfa2a`
+- **Timestamp (IST)**: `2026-12-31 12:08:00 IST`
+- **Commit Message**: `feat(dashboard): add quick stat cards for chapters, avg quiz, streak, and bookmarks`
+
+### Progression Summary
+Added persisted totalScore in quiz stats and a new study streak store (days, lastStudyDate) in StorageService.
+Added averageQuizScorePercent, studyStreakDays, savedBookmarksCount, and _bumpStudyStreak() in CopyWiseController.
+Replaced the Dashboard summary row with a 2x2 grid of quick stat cards: Chapters completed, Avg quiz score, Daily study streak, and Saved bookmarks.
+Updated widget_test.dart to assert all four Dashboard quick stat cards render.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [78c3694] - 2026-12-31 12:06:00 IST
 
 - **Progression**: `7fe6ea8` --> `cee9561` --> `78c3694`
