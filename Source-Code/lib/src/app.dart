@@ -162,6 +162,15 @@ class _CopyWiseAppState extends State<CopyWiseApp> {
           theme: AppTheme.light,
           darkTheme: AppTheme.dark,
           themeMode: _controller.themeMode,
+          builder: (context, child) {
+            final media = MediaQuery.of(context);
+            return MediaQuery(
+              data: media.copyWith(
+                textScaler: TextScaler.linear(_controller.fontScale),
+              ),
+              child: child ?? const SizedBox.shrink(),
+            );
+          },
           home: Builder(
             builder: (scaffoldContext) {
               final destinations = <Widget>[
