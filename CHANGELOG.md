@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [88d3975] - 2026-12-31 12:21:00 IST
+
+- **Progression**: `8cb1d2d` --> `1f9e181` --> `88d3975`
+- **Old Commit Hash**: `8cb1d2d`
+- **New Commit Hash**: `88d3975`
+- **Timestamp (IST)**: `2026-12-31 12:21:00 IST`
+- **Commit Message**: `feat(learn): add short lessons on originality, fixation, exclusive rights, and moral rights`
+
+### Progression Summary
+Added four concise copyright lessons to both assets/data/lessons.json and learning_data.dart.
+Covers Originality (lab reports), Fixation (cafeteria pitch vs saved doc/code), Exclusive Rights (tech fest poster), and Moral Rights (college magazine poem).
+Includes simple college examples and the educational-use-only disclaimer.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [8cb1d2d] - 2026-12-31 12:18:00 IST
 
 - **Progression**: `329f7d0` --> `f819d76` --> `8cb1d2d`
