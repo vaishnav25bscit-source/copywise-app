@@ -1,13 +1,21 @@
+import 'package:copywise/src/app.dart';
+import 'package:copywise/src/providers/copywise_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:rainwater_calculator/app.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
-  testWidgets('App shell renders navigation', (tester) async {
-    await tester.pumpWidget(const RainWaterApp());
-    expect(find.text('RainWater'), findsOneWidget);
-    expect(find.text('Calculate'), findsOneWidget);
+  testWidgets('CopyWise shell renders navigation destinations', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final controller = CopyWiseController();
+    await controller.load();
+
+    await tester.pumpWidget(CopyWiseApp(controller: controller));
+    await tester.pumpAndSettle();
+
+    expect(find.text('CopyWise'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Library'), findsOneWidget);
     expect(find.text('History'), findsOneWidget);
-    expect(find.text('Guide'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
   });
 }

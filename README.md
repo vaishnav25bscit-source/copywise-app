@@ -1,40 +1,23 @@
-# <App Name>
+# CopyWise
 
-> **Chest No:** `<Chest Number>`  
-> **Platform:** Android (Flutter)  
-> **Latest Release:** `v1.0.0` — `apk/<AppName>.apk`  
-> **Status:** `<Completed / Prototype / In Progress>`
+> **Package ID:** `com.example.copywise`  
+> **Platform:** Android & Web (Flutter)  
+> **Latest Release:** `v1.0.0` (source ready; APK build pending local Flutter SDK)  
+> **Status:** In Progress (Core app implemented with clean `lib/src/` architecture)
 
 ---
 
 ## Description
 
-<!-- Write a clear, engaging 6–8 line description covering:
-  1. What the app is and the real-world problem it solves.
-  2. Who the target users are.
-  3. Core workflows (what a user can actually do end-to-end).
-  4. What makes the experience smooth, safe, or practical.
-  5. Whether it runs offline/locally or connects to a backend.
-  6. The overall design approach (e.g., accessible Material 3 UI). -->
-
-`<Line 1: Introduce the app and the problem it addresses.>`
-`<Line 2: Explain who the primary users are and how they benefit.>`
-`<Line 3: Describe the core end-to-end workflow.>`
-`<Line 4: Highlight key capabilities such as search, filtering, tracking, or alerts.>`
-`<Line 5: Explain data storage/persistence and offline support.>`
-`<Line 6: Mention the UI/UX design focus (accessibility, clarity, light/dark mode).>`
-`<Line 7: Note privacy, validation, or safety safeguards included.>`
-`<Line 8: Summarize the current scope (e.g., local demo vs. live multi-user backend).>`
+**CopyWise** is an offline-first Android smart clipboard and reusable snippet manager built with Flutter. It solves the everyday friction of retyping repetitive emails, git commands, AI prompts, addresses, and status updates. Users can save snippets with `{{placeholder}}` variables, organize them into color-coded categories, pin favorites to the Home dashboard, search instantly across titles and content, and copy anything in a single tap. Every copy event is recorded in a local History log for fast re-copying, and a full JSON backup can be copied to the clipboard from Settings. All data stays strictly on-device via `shared_preferences` with no account, login, or cloud backend required.
 
 ---
 
 ## Outcome
 
-<!-- Summarize the concrete results achieved by this application in 3–5 lines or bullets. -->
-
-- **User Impact:** `<How the app simplifies, speeds up, or improves the target task.>`
-- **Functional Deliverable:** `<Fully working Flutter prototype with X screens, local persistence, and release APK.>`
-- **Quality & Reliability:** `<Verified with flutter analyze, unit/widget tests, and device/emulator testing.>`
+- **User Impact:** Turns repetitive copy-paste tasks into one-tap actions with reusable `{{variable}}` templates.
+- **Functional Deliverable:** Complete Flutter app with 5 screens (`Home`, `Library`, `Snippet Editor`, `History`, `Settings`), clean `Source-Code/lib/src/` modular structure, Material 3 light/dark/system themes, and offline local persistence.
+- **Quality & Safety:** Includes unit tests (`test/snippet_model_test.dart`), widget smoke test (`test/widget_test.dart`), and `.gitignore` safeguards for local logs and `android/local.properties`.
 
 ---
 
@@ -43,57 +26,23 @@
 | Category | Technology / Tool |
 |---|---|
 | **Framework & Language** | Flutter, Dart |
-| **UI & Design** | Material 3 (`ThemeData`, light/dark themes, responsive layout) |
-| **State Management** | `<e.g., Provider / Riverpod / ChangeNotifier>` |
-| **Local Storage / DB** | `<e.g., SQLite (sqflite) / SharedPreferences / Hive>` |
-| **Media & Device APIs** | `<e.g., image_picker, path_provider, notifications, location>` |
-| **Testing & Quality** | `flutter_test`, `flutter analyze` |
-| **Version Control** | Git, GitHub (`commit-progression-changelog-builder` workflow) |
+| **UI & Design** | Material 3 (`material_ui`), Light / Dark / System theme support |
+| **State Management** | `ChangeNotifier` (`CopyWiseController`) + `ListenableBuilder` |
+| **Local Storage / DB** | `shared_preferences` (JSON serialization, offline-first) |
+| **Clipboard Integration** | `flutter/services.dart` (`Clipboard`) |
+| **Testing & Quality** | `flutter_test`, `flutter_lints`, `flutter analyze` |
+| **Version Control** | Git, GitHub (two-commit progression workflow) |
 
 ---
 
 ## Key Features
 
-- **<Feature 1 Name>:** `<1–2 line explanation of what it does and why it matters.>`
-- **<Feature 2 Name>:** `<1–2 line explanation.>`
-- **<Feature 3 Name>:** `<1–2 line explanation.>`
-- **<Feature 4 Name>:** `<1–2 line explanation.>`
-- **<Feature 5 Name>:** `<1–2 line explanation.>`
-- **<Feature 6 Name>:** `<1–2 line explanation.>`
-
----
-
-## Screenshots
-
-<!-- Replace or add screenshots saved inside assets/screenshots/ -->
-
-| App Shell | `<Screen 2>` | `<Screen 3>` |
-| :---: | :---: | :---: |
-| ![App Shell](assets/screenshots/01-app-shell.png) | `<!-- assets/screenshots/02-...png -->` | `<!-- assets/screenshots/03-...png -->` |
-
----
-
-## App Icon (Optional)
-
-To set a custom Android app icon:
-1. Upload a square PNG image to `assets/icon.png` (recommended `1024×1024`).
-2. Run inside `Source-Code/`:
-   ```bash
-   flutter pub get
-   dart run flutter_launcher_icons
-   ```
-3. Rebuild the app/APK.
-
-> **No image?** Just leave it — if `assets/icon.png` isn't added, the default Flutter icon stays as-is and nothing breaks.
-
----
-
-## Latest Release & APK
-
-- **Version:** `v1.0.0`
-- **Build Command:** `flutter build apk --release`
-- **APK File:** [`apk/`](apk/) → `apk/<AppName>.apk`
-- **Changelog Entry:** See the top section of [CHANGELOG.md](CHANGELOG.md) for the latest release notes and commit progression.
+- **Home Dashboard:** Displays snippet count, pinned count, total copy count, quick actions (`New snippet` and `Paste clipboard`), and pinned favorites.
+- **Smart Library:** Instant search across titles, content, and categories, paired with horizontal category filter chips (`General`, `Email`, `Code`, `Social`, `Address`, `Prompts`).
+- **Dynamic `{{placeholder}}` Templates:** Automatically detects variables like `{{name}}` or `{{topic}}` and opens a bottom sheet to fill them before copying.
+- **Snippet Editor:** Create and edit snippets with live word/character counts, one-tap `Insert {{var}}` button, category chips, validation, and pin toggle.
+- **Copy History:** Tracks up to 50 recent copy events with relative timestamps, one-tap re-copy, and history clearing.
+- **Settings & Local Backup:** Switch between Auto / Light / Dark themes, export all snippets as JSON to clipboard, restore starter templates, and clear history.
 
 ---
 
@@ -101,14 +50,27 @@ To set a custom Android app icon:
 
 ```text
 .
-├── Source-Code/        # Flutter application (lib/, android/, web/, test/, pubspec.yaml)
-├── apk/                # Compiled release APK build output
-├── assets/
-│   └── screenshots/    # App screenshots embedded in README & documentation
-├── .agents/            # Commit progression changelog builder skill
-├── setup/              # Setup scripts (setup.ps1, setup.sh) & workflow instructions
-├── CHANGELOG.md        # Two-commit progression log & release history
-└── README.md           # Project overview & latest release documentation
+├── Source-Code/
+│   ├── android/                 # Android project (com.example.copywise)
+│   ├── web/                     # Web manifest & index.html
+│   ├── lib/
+│   │   ├── main.dart            # Thin entry point
+│   │   └── src/
+│   │       ├── app.dart         # Root MaterialApp & bottom navigation shell
+│   │       ├── models/          # Snippet, SnippetCategory, CopyHistoryEntry
+│   │       ├── providers/       # CopyWiseController (ChangeNotifier)
+│   │       ├── screens/         # Home, Library, Editor, History, Settings
+│   │       ├── services/        # StorageService, ClipboardService, seed_data
+│   │       ├── theme/           # Material 3 light & dark AppTheme
+│   │       ├── utils/           # Formatters & validators
+│   │       └── widgets/         # Reusable cards, chips, stats, sheets
+│   ├── test/                    # Unit & widget tests
+│   └── pubspec.yaml             # Flutter dependencies & metadata
+├── apk/                         # Destination for compiled release APK / AAB
+├── assets/screenshots/          # App screenshots
+├── IMPLEMENTATION_PLAN.md       # Architecture & milestone plan
+├── CHANGELOG.md                 # Two-commit progression history
+└── README.md                    # Project documentation
 ```
 
 ---
@@ -117,20 +79,25 @@ To set a custom Android app icon:
 
 ### Prerequisites
 - Flutter SDK (latest stable)
-- Android Studio / Android SDK & JDK (for Android builds)
+- Android Studio / Android SDK & JDK 17 (for Android APK builds)
 - Git
 
 ### Run Locally
 ```bash
 # 1. Clone the repository
-git clone <your-repo-url>
-cd <repo-folder>
+git clone https://github.com/vaishnav25bscit-source/copywise-app.git
+cd copywise-app
 
 # 2. Install Flutter dependencies
 cd Source-Code
 flutter pub get
 
-# 3. Run the app
+# 3. Run unit & widget tests
+flutter analyze
+flutter test
+
+# 4. Run on Chrome or Android device/emulator
+flutter run -d chrome --web-port=8080
 flutter run
 ```
 
@@ -139,29 +106,21 @@ flutter run
 cd Source-Code
 flutter build apk --release
 ```
-Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/<AppName>.apk`.
+Copy the generated APK from `Source-Code/build/app/outputs/flutter-apk/app-release.apk` into `apk/copywise-1.0.0.apk`.
 
 ---
 
-## Testing & Verification
+## Verification Status
 
-| Check | Command | Result |
+| Check | Command | Status |
 |---|---|---|
-| Static Analysis | `flutter analyze` | `<PASS / Notes>` |
-| Unit & Widget Tests | `flutter test` | `<PASS / X tests passed>` |
-| Release Build | `flutter build apk --release` | `<PASS / File size>` |
-| Device / Emulator Test | `flutter run` | `<Device model & notes>` |
-
----
-
-## Limitations & Future Scope
-
-- **Current Limitations:** `<e.g., Local demo data only; no live cloud backend or push notifications yet.>`
-- **Future Enhancements:** `<e.g., Cloud sync, authentication, real-time notifications, analytics.>`
+| Static Analysis | `flutter analyze` | Pending — Flutter SDK not installed on `PATH` in this workspace |
+| Unit & Widget Tests | `flutter test` | Pending — Flutter SDK not installed on `PATH` in this workspace |
+| Release APK Build | `flutter build apk --release` | Pending — Flutter & Android SDK required locally |
 
 ---
 
 ## Changelog
 
-Every milestone is tracked using a two-commit progression workflow.  
+Every milestone is tracked using a two-commit progression workflow (`<feature commit>` + `docs(changelog)`).  
 View the full history in [CHANGELOG.md](CHANGELOG.md).
