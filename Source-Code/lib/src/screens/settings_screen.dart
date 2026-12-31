@@ -141,9 +141,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             : 'Create a local account or continue as guest',
                   ),
                   trailing: controller.activeAccount != null
-                      ? TextButton(
+                      ? TextButton.icon(
                           onPressed: controller.signOut,
-                          child: const Text('Log out'),
+                          icon: const Icon(Icons.logout_rounded, size: 18),
+                          label: const Text('Sign out'),
                         )
                       : FilledButton.tonal(
                           onPressed: () {
@@ -155,6 +156,53 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           },
                           child: Text(controller.isGuestMode ? 'Sign in' : 'Log in'),
                         ),
+                ),
+                if (controller.savedAccounts.isNotEmpty) ...[
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        'Switch profile',
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                              color: colors.onSurfaceVariant,
+                              fontWeight: FontWeight.w700,
+                            ),
+                      ),
+                    ),
+                  ),
+                  for (final account in controller.savedAccounts)
+                    ListTile(
+                      dense: true,
+                      leading: Icon(
+                        controller.activeAccount?.email == account.email
+                            ? Icons.check_circle_rounded
+                            : Icons.account_circle_outlined,
+                        color: controller.activeAccount?.email == account.email
+                            ? colors.primary
+                            : colors.onSurfaceVariant,
+                      ),
+                      title: Text(account.displayName),
+                      subtitle: Text(account.email),
+                      onTap: () => controller.switchAccount(account.email),
+                    ),
+                ],
+                const Divider(height: 1),
+                ListTile(
+                  dense: true,
+                  leading: const Icon(Icons.person_add_alt_1_outlined),
+                  title: const Text('Add another local account'),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => AuthScreen(
+                          controller: controller,
+                          initialSignUp: true,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ],
             ),

@@ -34,6 +34,7 @@ class CopyWiseController extends ChangeNotifier {
   final AuthService _authService;
 
   LocalAccount? _activeAccount;
+  List<LocalAccount> _savedAccounts = [];
   bool _isGuestMode = false;
   UserProfile _userProfile = UserProfile.defaults();
   List<LearnLesson> _lessons = kLearnLessons;
@@ -53,6 +54,7 @@ class CopyWiseController extends ChangeNotifier {
 
   bool get isLoaded => _isLoaded;
   LocalAccount? get activeAccount => _activeAccount;
+  List<LocalAccount> get savedAccounts => List.unmodifiable(_savedAccounts);
   bool get isGuestMode => _isGuestMode && _activeAccount == null;
   UserProfile get userProfile => _userProfile;
   List<LearnLesson> get lessons => List.unmodifiable(_lessons);
@@ -101,6 +103,7 @@ class CopyWiseController extends ChangeNotifier {
       _snippets.fold<int>(0, (sum, snippet) => sum + snippet.copyCount);
 
   Future<void> load() async {
+    _savedAccounts = await _authService.loadAccounts();
     _activeAccount = await _authService.loadActiveAccount();
     _isGuestMode = await _storage.loadGuestMode();
     _userProfile = await _storage.loadUserProfile();
@@ -131,6 +134,7 @@ class CopyWiseController extends ChangeNotifier {
     );
     if (result.isSuccess && result.account != null) {
       _activeAccount = result.account;
+      _savedAccounts = await _authService.loadAccounts();
       _isGuestMode = false;
       _userProfile = _userProfile.copyWith(
         displayName: result.account!.displayName,
@@ -150,8 +154,30 @@ class CopyWiseController extends ChangeNotifier {
     final result = await _authService.signIn(email: email, password: password);
     if (result.isSuccess && result.account != null) {
       _activeAccount = result.account;
+      _savedAccounts = await _authService.loadAccounts();
       _isGuestMode = false;
+      _userProfile = _userProfile.copyWith(
+        displayName: result.account!.displayName,
+        updatedAt: DateTime.now(),
+      );
       await _storage.saveGuestMode(false);
+      await _storage.saveUserProfile(_userProfile);
+      notifyListeners();
+    }
+    return result;
+  }
+
+  Future<AuthResult> switchAccount(String email) async {
+    final result = await _authService.switchAccount(email);
+    if (result.isSuccess && result.account != null) {
+      _activeAccount = result.account;
+      _isGuestMode = false;
+      _userProfile = _userProfile.copyWith(
+        displayName: result.account!.displayName,
+        updatedAt: DateTime.now(),
+      );
+      await _storage.saveGuestMode(false);
+      await _storage.saveUserProfile(_userProfile);
       notifyListeners();
     }
     return result;

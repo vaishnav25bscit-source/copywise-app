@@ -133,6 +133,19 @@ class AuthService {
     return AuthResult.success(match);
   }
 
+  Future<AuthResult> switchAccount(String email) async {
+    final normalizedEmail = email.trim().toLowerCase();
+    final accounts = await loadAccounts();
+    for (final account in accounts) {
+      if (account.email == normalizedEmail) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(_activeEmailKey, account.email);
+        return AuthResult.success(account);
+      }
+    }
+    return AuthResult.failure('Saved account not found on this device.');
+  }
+
   Future<void> signOut() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_activeEmailKey);
