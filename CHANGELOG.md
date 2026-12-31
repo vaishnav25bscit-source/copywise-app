@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5e8e460] - 2026-12-31 13:28:00 IST
+
+- **Progression**: `200faaf` --> `d3d0b89` --> `5e8e460`
+- **Old Commit Hash**: `200faaf`
+- **New Commit Hash**: `5e8e460`
+- **Timestamp (IST)**: `2026-12-31 13:28:00 IST`
+- **Commit Message**: `ci(web): add GitHub Pages workflow for live CopyWise web link`
+
+### Progression Summary
+Added .github/workflows/deploy-web.yml to build Flutter web with --base-href /copywise-app/ and deploy automatically to GitHub Pages.
+Provides a direct public URL to open CopyWise in any desktop or mobile browser.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [200faaf] - 2026-12-31 13:24:00 IST
 
 - **Progression**: `28697b8` --> `b603797` --> `200faaf`
