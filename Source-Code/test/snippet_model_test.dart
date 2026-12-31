@@ -1,3 +1,4 @@
+import 'package:copywise/src/models/local_account.dart';
 import 'package:copywise/src/models/snippet.dart';
 import 'package:copywise/src/models/snippet_category.dart';
 import 'package:copywise/src/models/user_profile.dart';
@@ -112,6 +113,26 @@ void main() {
       final decodedQuestion = QuizQuestion.fromJson(question.toJson());
       expect(decodedQuestion.correctIndex, 1);
       expect(decodedQuestion.options.length, 2);
+    });
+
+    test('validates offline login/sign-up fields and LocalAccount JSON', () {
+      expect(CopyWiseValidators.email('bad-email'), isNotNull);
+      expect(CopyWiseValidators.email('student@example.com'), isNull);
+      expect(CopyWiseValidators.password('123'), isNotNull);
+      expect(CopyWiseValidators.password('secret123'), isNull);
+      expect(CopyWiseValidators.confirmPassword('diff', 'secret123'), isNotNull);
+      expect(CopyWiseValidators.confirmPassword('secret123', 'secret123'), isNull);
+
+      final account = LocalAccount(
+        email: 'Student@Example.com',
+        displayName: 'Vaishnav',
+        passwordHash: 'deadbeef',
+        salt: 'salt123',
+        createdAt: DateTime(2026, 12, 31),
+      );
+      final decoded = LocalAccount.fromJson(account.toJson());
+      expect(decoded.email, 'student@example.com');
+      expect(decoded.displayName, 'Vaishnav');
     });
   });
 }

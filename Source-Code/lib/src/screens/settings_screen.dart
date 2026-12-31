@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../providers/copywise_controller.dart';
+import 'auth_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
@@ -97,22 +98,59 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const SizedBox(height: 8),
           Card(
             margin: EdgeInsets.zero,
-            child: ListTile(
-              leading: CircleAvatar(
-                backgroundColor: colors.primaryContainer,
-                child: Icon(Icons.person_outline, color: colors.primary),
-              ),
-              title: Text(
-                profile.displayName,
-                style: const TextStyle(fontWeight: FontWeight.w700),
-              ),
-              subtitle: Text('${profile.role}\n${profile.goal}'),
-              isThreeLine: true,
-              trailing: IconButton(
-                tooltip: 'Edit profile',
-                onPressed: _editProfile,
-                icon: const Icon(Icons.edit_outlined),
-              ),
+            child: Column(
+              children: [
+                ListTile(
+                  leading: CircleAvatar(
+                    backgroundColor: colors.primaryContainer,
+                    child: Icon(Icons.person_outline, color: colors.primary),
+                  ),
+                  title: Text(
+                    profile.displayName,
+                    style: const TextStyle(fontWeight: FontWeight.w700),
+                  ),
+                  subtitle: Text('${profile.role}\n${profile.goal}'),
+                  isThreeLine: true,
+                  trailing: IconButton(
+                    tooltip: 'Edit profile',
+                    onPressed: _editProfile,
+                    icon: const Icon(Icons.edit_outlined),
+                  ),
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(
+                    controller.activeAccount != null
+                        ? Icons.verified_outlined
+                        : Icons.login_rounded,
+                  ),
+                  title: Text(
+                    controller.activeAccount != null
+                        ? 'Signed in as ${controller.activeAccount!.email}'
+                        : 'Offline login & sign-up',
+                  ),
+                  subtitle: Text(
+                    controller.activeAccount != null
+                        ? 'Local session stored on device'
+                        : 'Create a local account with email & password',
+                  ),
+                  trailing: controller.activeAccount != null
+                      ? TextButton(
+                          onPressed: controller.signOut,
+                          child: const Text('Log out'),
+                        )
+                      : FilledButton.tonal(
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => AuthScreen(controller: controller),
+                              ),
+                            );
+                          },
+                          child: const Text('Log in'),
+                        ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 22),

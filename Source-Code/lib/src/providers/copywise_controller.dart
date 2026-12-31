@@ -3,9 +3,11 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/copy_history_entry.dart';
+import '../models/local_account.dart';
 import '../models/snippet.dart';
 import '../models/snippet_category.dart';
 import '../models/user_profile.dart';
+import '../services/auth_service.dart';
 import '../services/clipboard_service.dart';
 import '../services/learning_data.dart';
 import '../services/local_json_store.dart';
@@ -16,9 +18,11 @@ class CopyWiseController extends ChangeNotifier {
     StorageService? storage,
     ClipboardService? clipboard,
     LocalJsonStore? jsonStore,
+    AuthService? authService,
   })  : _storage = storage ?? StorageService(),
         _clipboard = clipboard ?? const ClipboardService(),
-        _jsonStore = jsonStore ?? const LocalJsonStore();
+        _jsonStore = jsonStore ?? const LocalJsonStore(),
+        _authService = authService ?? AuthService();
 
   static const int maxHistoryEntries = 50;
   static const double minFontScale = 0.85;
@@ -27,7 +31,9 @@ class CopyWiseController extends ChangeNotifier {
   final StorageService _storage;
   final ClipboardService _clipboard;
   final LocalJsonStore _jsonStore;
+  final AuthService _authService;
 
+  LocalAccount? _activeAccount;
   UserProfile _userProfile = UserProfile.defaults();
   List<LearnLesson> _lessons = kLearnLessons;
   List<QuizQuestion> _quizQuestions = kQuizQuestions;
@@ -45,6 +51,7 @@ class CopyWiseController extends ChangeNotifier {
   SnippetCategory? _selectedCategory;
 
   bool get isLoaded => _isLoaded;
+  LocalAccount? get activeAccount => _activeAccount;
   UserProfile get userProfile => _userProfile;
   List<LearnLesson> get lessons => List.unmodifiable(_lessons);
   List<QuizQuestion> get quizQuestions => List.unmodifiable(_quizQuestions);
@@ -92,6 +99,7 @@ class CopyWiseController extends ChangeNotifier {
       _snippets.fold<int>(0, (sum, snippet) => sum + snippet.copyCount);
 
   Future<void> load() async {
+    _activeAccount = await _authService.loadActiveAccount();
     _userProfile = await _storage.loadUserProfile();
     _lessons = await _jsonStore.loadLessons();
     _quizQuestions = await _jsonStore.loadQuizQuestions();
@@ -105,6 +113,46 @@ class CopyWiseController extends ChangeNotifier {
     _themeMode = await _storage.loadThemeMode();
     _fontScale = await _storage.loadFontScale();
     _isLoaded = true;
+    notifyListeners();
+  }
+
+  Future<AuthResult> signUp({
+    required String displayName,
+    required String email,
+    required String password,
+  }) async {
+    final result = await _authService.signUp(
+      displayName: displayName,
+      email: email,
+      password: password,
+    );
+    if (result.isSuccess && result.account != null) {
+      _activeAccount = result.account;
+      _userProfile = _userProfile.copyWith(
+        displayName: result.account!.displayName,
+        updatedAt: DateTime.now(),
+      );
+      await _storage.saveUserProfile(_userProfile);
+      notifyListeners();
+    }
+    return result;
+  }
+
+  Future<AuthResult> signIn({
+    required String email,
+    required String password,
+  }) async {
+    final result = await _authService.signIn(email: email, password: password);
+    if (result.isSuccess && result.account != null) {
+      _activeAccount = result.account;
+      notifyListeners();
+    }
+    return result;
+  }
+
+  Future<void> signOut() async {
+    await _authService.signOut();
+    _activeAccount = null;
     notifyListeners();
   }
 
