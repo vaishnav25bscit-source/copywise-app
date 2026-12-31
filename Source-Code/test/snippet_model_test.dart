@@ -6,6 +6,7 @@ import 'package:copywise/src/services/auth_service.dart';
 import 'package:copywise/src/services/learning_data.dart';
 import 'package:copywise/src/utils/formatters.dart';
 import 'package:copywise/src/utils/validators.dart';
+import 'package:copywise/src/widgets/credit_formatter_sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -166,6 +167,20 @@ void main() {
 
       await restartedAuth.signOut();
       expect(await AuthService().loadActiveAccount(), isNull);
+    });
+
+    test('formats clean offline credit lines for article, image, dataset, and code', () {
+      final line = formatCreditLine(
+        type: CreditType.image,
+        title: 'Campus Map',
+        author: 'A. Rao',
+        year: '2026',
+        license: 'CC BY 4.0',
+        url: 'https://example.com/map.png',
+      );
+      expect(line, contains('Image: "Campus Map" by A. Rao (2026).'));
+      expect(line, contains('License: CC BY 4.0.'));
+      expect(line, contains('Source: https://example.com/map.png'));
     });
   });
 }

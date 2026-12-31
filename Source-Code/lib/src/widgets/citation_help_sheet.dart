@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'credit_formatter_sheet.dart';
+
 Future<void> showCitationHelpSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
@@ -101,6 +103,15 @@ class _CitationHelpSheet extends StatelessWidget {
             ),
             const SizedBox(height: 10),
           ],
+          FilledButton.tonalIcon(
+            onPressed: () {
+              Navigator.of(context).pop();
+              showCreditFormatterSheet(context);
+            },
+            icon: const Icon(Icons.auto_fix_high_outlined, size: 18),
+            label: const Text('Open credit line formatter'),
+          ),
+          const SizedBox(height: 8),
           FilledButton(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Close'),
