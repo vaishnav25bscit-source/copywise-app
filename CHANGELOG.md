@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6b97364] - 2026-12-31 12:39:00 IST
+
+- **Progression**: `3eb1acb` --> `bb9bf85` --> `6b97364`
+- **Old Commit Hash**: `3eb1acb`
+- **New Commit Hash**: `6b97364`
+- **Timestamp (IST)**: `2026-12-31 12:39:00 IST`
+- **Commit Message**: `feat(reference): add comparison tables for licenses and citation vs permission`
+
+### Progression Summary
+Created ComparisonTablesCard widget with two compact, horizontally scrollable Material 3 DataTables.
+Table 1 compares All Rights Reserved vs CC BY vs Public Domain across Copy/Share, Edit/Remix, Credit Author, and Commercial use.
+Table 2 compares Citation vs Permission across Purpose, Prevents, and When needed.
+Embedded the comparison tables at the top of LibraryScreen (Reference tab).
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [3eb1acb] - 2026-12-31 12:33:00 IST
 
 - **Progression**: `de5c917` --> `f0d53eb` --> `3eb1acb`
