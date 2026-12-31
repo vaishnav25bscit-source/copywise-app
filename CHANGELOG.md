@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a8109c8] - 2026-12-31 12:41:00 IST
+
+- **Progression**: `6b97364` --> `c37d79f` --> `a8109c8`
+- **Old Commit Hash**: `6b97364`
+- **New Commit Hash**: `a8109c8`
+- **Timestamp (IST)**: `2026-12-31 12:41:00 IST`
+- **Commit Message**: `feat(tools): add offline credit line formatter for articles, images, datasets, and code`
+
+### Progression Summary
+Created offline Credit line formatter sheet (credit_formatter_sheet.dart) supporting Article, Image, Dataset, and Code snippet types.
+Formats a live attribution line with title, author, year, license, and source URL, ready to select or copy with one tap.
+Linked the formatter directly from Citation help sheet and added a unit test for formatCreditLine() in snippet_model_test.dart.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [6b97364] - 2026-12-31 12:39:00 IST
 
 - **Progression**: `3eb1acb` --> `bb9bf85` --> `6b97364`
