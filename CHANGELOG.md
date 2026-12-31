@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b116cb4] - 2026-12-31 11:42:00 IST
+
+- **Progression**: `9447667` --> `c41982c` --> `b116cb4`
+- **Old Commit Hash**: `9447667`
+- **New Commit Hash**: `b116cb4`
+- **Timestamp (IST)**: `2026-12-31 11:42:00 IST`
+- **Commit Message**: `feat(offline): wire local JSON profile, lessons, quiz stats, and full export`
+
+### Progression Summary
+Connected StorageService and CopyWiseController to LocalJsonStore for profile, lessons, examples, and quiz data with zero APIs.
+Added persisted quiz stats (bestScore, lastScore, attempts) and editable UserProfile support in SettingsScreen.
+Updated SettingsScreen export to copy a full JSON snapshot of profile, lessons, bookmarks, examples, quiz stats, and history.
+Added JSON round-trip unit tests for UserProfile, LearnLesson, and QuizQuestion in snippet_model_test.dart.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [9447667] - 2026-12-31 11:41:00 IST
 
 - **Progression**: `926f7dd` --> `a1bb33a` --> `9447667`
