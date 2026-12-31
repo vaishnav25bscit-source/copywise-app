@@ -9,6 +9,7 @@ class StorageService {
   static const _snippetsKey = 'copywise_snippets_v1';
   static const _historyKey = 'copywise_history_v1';
   static const _themeKey = 'copywise_theme_mode_v1';
+  static const _fontScaleKey = 'copywise_font_scale_v1';
 
   Future<List<Snippet>> loadSnippets() async {
     final prefs = await SharedPreferences.getInstance();
@@ -72,5 +73,16 @@ class StorageService {
   Future<void> saveThemeMode(ThemeMode mode) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_themeKey, mode.name);
+  }
+
+  Future<double> loadFontScale() async {
+    final prefs = await SharedPreferences.getInstance();
+    final value = prefs.getDouble(_fontScaleKey) ?? 1.0;
+    return value.clamp(0.85, 1.4).toDouble();
+  }
+
+  Future<void> saveFontScale(double scale) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setDouble(_fontScaleKey, scale.clamp(0.85, 1.4).toDouble());
   }
 }

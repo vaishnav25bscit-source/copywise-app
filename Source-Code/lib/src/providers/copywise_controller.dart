@@ -17,6 +17,8 @@ class CopyWiseController extends ChangeNotifier {
         _clipboard = clipboard ?? const ClipboardService();
 
   static const int maxHistoryEntries = 50;
+  static const double minFontScale = 0.85;
+  static const double maxFontScale = 1.4;
 
   final StorageService _storage;
   final ClipboardService _clipboard;
@@ -24,6 +26,7 @@ class CopyWiseController extends ChangeNotifier {
   List<Snippet> _snippets = [];
   List<CopyHistoryEntry> _history = [];
   ThemeMode _themeMode = ThemeMode.system;
+  double _fontScale = 1.0;
   bool _isLoaded = false;
 
   String _searchQuery = '';
@@ -31,6 +34,7 @@ class CopyWiseController extends ChangeNotifier {
 
   bool get isLoaded => _isLoaded;
   ThemeMode get themeMode => _themeMode;
+  double get fontScale => _fontScale;
   String get searchQuery => _searchQuery;
   SnippetCategory? get selectedCategory => _selectedCategory;
 
@@ -72,6 +76,7 @@ class CopyWiseController extends ChangeNotifier {
     _snippets = await _storage.loadSnippets();
     _history = await _storage.loadHistory();
     _themeMode = await _storage.loadThemeMode();
+    _fontScale = await _storage.loadFontScale();
     _isLoaded = true;
     notifyListeners();
   }
@@ -90,6 +95,17 @@ class CopyWiseController extends ChangeNotifier {
     _themeMode = mode;
     notifyListeners();
     await _storage.saveThemeMode(mode);
+  }
+
+  Future<void> toggleLightDark() async {
+    final next = _themeMode == ThemeMode.dark ? ThemeMode.light : ThemeMode.dark;
+    await setThemeMode(next);
+  }
+
+  Future<void> setFontScale(double scale) async {
+    _fontScale = scale.clamp(minFontScale, maxFontScale).toDouble();
+    notifyListeners();
+    await _storage.saveFontScale(_fontScale);
   }
 
   Future<Snippet> addSnippet({
