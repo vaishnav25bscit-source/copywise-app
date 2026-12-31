@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [698627d] - 2026-12-31 11:21:00 IST
+
+- **Progression**: `47844a9` --> `8df5637` --> `698627d`
+- **Old Commit Hash**: `47844a9`
+- **New Commit Hash**: `698627d`
+- **Timestamp (IST)**: `2026-12-31 11:21:00 IST`
+- **Commit Message**: `test(docs): add unit/widget tests and complete CopyWise README`
+
+### Progression Summary
+Added unit tests in Source-Code/test/snippet_model_test.dart covering placeholders, JSON serialization, formatters, and validators.
+Updated Source-Code/test/widget_test.dart to smoke test the CopyWiseApp navigation shell using mock SharedPreferences.
+Replaced the placeholder root README.md with complete CopyWise documentation, project structure, and build instructions.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [47844a9] - 2026-12-31 11:20:00 IST
 
 - **Progression**: `448eb39` --> `96a1ad2` --> `47844a9`
