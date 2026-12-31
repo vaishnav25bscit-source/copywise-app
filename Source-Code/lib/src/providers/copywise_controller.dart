@@ -45,7 +45,10 @@ class CopyWiseController extends ChangeNotifier {
   Set<String> _completedLessonIds = {};
   int _bestQuizScore = 0;
   int _lastQuizScore = 0;
+  int _totalQuizScore = 0;
   int _quizAttempts = 0;
+  int _studyStreakDays = 0;
+  String _lastStudyDate = '';
   ThemeMode _themeMode = ThemeMode.system;
   double _fontScale = 1.0;
   bool _isLoaded = false;
@@ -63,6 +66,16 @@ class CopyWiseController extends ChangeNotifier {
   int get bestQuizScore => _bestQuizScore;
   int get lastQuizScore => _lastQuizScore;
   int get quizAttempts => _quizAttempts;
+  int get studyStreakDays => _studyStreakDays;
+
+  int get averageQuizScorePercent {
+    if (_quizAttempts == 0 || _quizQuestions.isEmpty) return 0;
+    final avgRaw = _totalQuizScore / _quizAttempts;
+    return ((avgRaw / _quizQuestions.length) * 100).round().clamp(0, 100);
+  }
+
+  int get savedBookmarksCount =>
+      _bookmarkedLessonIds.length + pinnedSnippets.length;
   ThemeMode get themeMode => _themeMode;
   double get fontScale => _fontScale;
   String get searchQuery => _searchQuery;
@@ -148,7 +161,11 @@ class CopyWiseController extends ChangeNotifier {
     final quizStats = await _storage.loadQuizStats();
     _bestQuizScore = quizStats['bestScore'] ?? 0;
     _lastQuizScore = quizStats['lastScore'] ?? 0;
+    _totalQuizScore = quizStats['totalScore'] ?? 0;
     _quizAttempts = quizStats['attempts'] ?? 0;
+    final streak = await _storage.loadStudyStreak();
+    _studyStreakDays = (streak['days'] as int?) ?? 0;
+    _lastStudyDate = (streak['lastStudyDate'] as String?) ?? '';
     _themeMode = await _storage.loadThemeMode();
     _fontScale = await _storage.loadFontScale();
     _isLoaded = true;
@@ -249,13 +266,34 @@ class CopyWiseController extends ChangeNotifier {
 
   Future<void> recordQuizResult(int score) async {
     _lastQuizScore = score;
+    _totalQuizScore += score;
     if (score > _bestQuizScore) _bestQuizScore = score;
     _quizAttempts += 1;
+    await _bumpStudyStreak();
     notifyListeners();
     await _storage.saveQuizStats(
       bestScore: _bestQuizScore,
       lastScore: _lastQuizScore,
+      totalScore: _totalQuizScore,
       attempts: _quizAttempts,
+    );
+  }
+
+  String _dateKey(DateTime dt) =>
+      '${dt.year.toString().padLeft(4, '0')}-'
+      '${dt.month.toString().padLeft(2, '0')}-'
+      '${dt.day.toString().padLeft(2, '0')}';
+
+  Future<void> _bumpStudyStreak() async {
+    final today = DateTime.now();
+    final todayKey = _dateKey(today);
+    if (_lastStudyDate == todayKey) return;
+    final yesterdayKey = _dateKey(today.subtract(const Duration(days: 1)));
+    _studyStreakDays = _lastStudyDate == yesterdayKey ? _studyStreakDays + 1 : 1;
+    _lastStudyDate = todayKey;
+    await _storage.saveStudyStreak(
+      days: _studyStreakDays,
+      lastStudyDate: _lastStudyDate,
     );
   }
 
@@ -304,8 +342,11 @@ class CopyWiseController extends ChangeNotifier {
 
   Future<void> toggleLessonCompleted(String lessonId) async {
     final next = Set<String>.from(_completedLessonIds);
-    if (!next.add(lessonId)) {
+    final added = next.add(lessonId);
+    if (!added) {
       next.remove(lessonId);
+    } else {
+      await _bumpStudyStreak();
     }
     _completedLessonIds = next;
     notifyListeners();

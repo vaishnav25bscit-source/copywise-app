@@ -16,6 +16,10 @@ void main() {
     expect(find.text('CopyWise'), findsOneWidget);
     expect(find.text('Welcome back,'), findsOneWidget);
     expect(find.text('Copyright course progress'), findsOneWidget);
+    expect(find.text('Chapters completed'), findsOneWidget);
+    expect(find.text('Avg quiz score'), findsOneWidget);
+    expect(find.text('Daily study streak'), findsOneWidget);
+    expect(find.text('Saved bookmarks'), findsOneWidget);
     expect(find.text('Search snippets, lessons, or bookmarks...'), findsOneWidget);
     expect(find.text('Educational use only, not legal advice.'), findsOneWidget);
 

@@ -178,27 +178,42 @@ class HomeScreen extends StatelessWidget {
             children: [
               Expanded(
                 child: StatTile(
-                  label: 'Snippets',
-                  value: '${controller.allSnippets.length}',
-                  icon: Icons.collections_bookmark_outlined,
+                  label: 'Chapters completed',
+                  value: '$completedLessons/$totalLessons',
+                  icon: Icons.menu_book_outlined,
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: StatTile(
-                  label: 'Pinned',
-                  value: '${pinned.length}',
-                  icon: Icons.push_pin_outlined,
+                  label: 'Avg quiz score',
+                  value: controller.quizAttempts > 0
+                      ? '${controller.averageQuizScorePercent}%'
+                      : '—',
+                  icon: Icons.quiz_outlined,
+                  accent: const Color(0xFF10B981),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: StatTile(
+                  label: 'Daily study streak',
+                  value: '${controller.studyStreakDays}d',
+                  icon: Icons.local_fire_department_outlined,
                   accent: const Color(0xFFF59E0B),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: StatTile(
-                  label: 'Copies',
-                  value: '${controller.totalCopies}',
-                  icon: Icons.copy_rounded,
-                  accent: const Color(0xFF10B981),
+                  label: 'Saved bookmarks',
+                  value: '${controller.savedBookmarksCount}',
+                  icon: Icons.bookmark_outline,
+                  accent: const Color(0xFF8B5CF6),
                 ),
               ),
             ],

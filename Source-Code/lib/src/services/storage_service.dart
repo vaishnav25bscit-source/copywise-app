@@ -22,6 +22,7 @@ class StorageService {
   static const _bookmarksKey = 'copywise_bookmarked_lessons_v1';
   static const _completedLessonsKey = 'copywise_completed_lessons_v1';
   static const _quizStatsKey = 'copywise_quiz_stats_v1';
+  static const _studyStreakKey = 'copywise_study_streak_v1';
   static const _guestModeKey = 'copywise_guest_mode_v1';
 
   Future<UserProfile> loadUserProfile() async {
@@ -143,23 +144,25 @@ class StorageService {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString(_quizStatsKey);
     if (raw == null) {
-      return {'bestScore': 0, 'lastScore': 0, 'attempts': 0};
+      return {'bestScore': 0, 'lastScore': 0, 'totalScore': 0, 'attempts': 0};
     }
     try {
       final decoded = jsonDecode(raw) as Map<String, dynamic>;
       return {
         'bestScore': (decoded['bestScore'] as num?)?.toInt() ?? 0,
         'lastScore': (decoded['lastScore'] as num?)?.toInt() ?? 0,
+        'totalScore': (decoded['totalScore'] as num?)?.toInt() ?? 0,
         'attempts': (decoded['attempts'] as num?)?.toInt() ?? 0,
       };
     } catch (_) {
-      return {'bestScore': 0, 'lastScore': 0, 'attempts': 0};
+      return {'bestScore': 0, 'lastScore': 0, 'totalScore': 0, 'attempts': 0};
     }
   }
 
   Future<void> saveQuizStats({
     required int bestScore,
     required int lastScore,
+    required int totalScore,
     required int attempts,
   }) async {
     final prefs = await SharedPreferences.getInstance();
@@ -168,8 +171,37 @@ class StorageService {
       jsonEncode({
         'bestScore': bestScore,
         'lastScore': lastScore,
+        'totalScore': totalScore,
         'attempts': attempts,
       }),
+    );
+  }
+
+  Future<Map<String, dynamic>> loadStudyStreak() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_studyStreakKey);
+    if (raw == null) {
+      return {'days': 0, 'lastStudyDate': ''};
+    }
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return {
+        'days': (decoded['days'] as num?)?.toInt() ?? 0,
+        'lastStudyDate': decoded['lastStudyDate'] as String? ?? '',
+      };
+    } catch (_) {
+      return {'days': 0, 'lastStudyDate': ''};
+    }
+  }
+
+  Future<void> saveStudyStreak({
+    required int days,
+    required String lastStudyDate,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _studyStreakKey,
+      jsonEncode({'days': days, 'lastStudyDate': lastStudyDate}),
     );
   }
 
