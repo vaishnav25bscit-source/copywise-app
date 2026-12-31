@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [2a205d0] - 2026-12-31 11:51:00 IST
+
+- **Progression**: `3ad6031` --> `00ea4fc` --> `2a205d0`
+- **Old Commit Hash**: `3ad6031`
+- **New Commit Hash**: `2a205d0`
+- **Timestamp (IST)**: `2026-12-31 11:51:00 IST`
+- **Commit Message**: `feat(auth): add offline login and sign-up screen with password toggle`
+
+### Progression Summary
+Added AuthScreen with Log in / Sign up toggle, full name, email, password show/hide toggles, confirm password, and inline validation.
+Wired signUp, signIn, and signOut into CopyWiseController with automatic display name sync to UserProfile.
+Added offline login/sign-up/log-out entry in SettingsScreen and guest continuation option on AuthScreen.
+Added validator and LocalAccount JSON round-trip unit tests in snippet_model_test.dart.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [3ad6031] - 2026-12-31 11:50:00 IST
 
 - **Progression**: `b116cb4` --> `b9a7e65` --> `3ad6031`
