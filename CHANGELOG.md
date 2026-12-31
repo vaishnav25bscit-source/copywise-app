@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [bbb7f7d] - 2026-12-31 12:24:00 IST
+
+- **Progression**: `0a5b4b2` --> `d8cb007` --> `bbb7f7d`
+- **Old Commit Hash**: `0a5b4b2`
+- **New Commit Hash**: `bbb7f7d`
+- **Timestamp (IST)**: `2026-12-31 12:24:00 IST`
+- **Commit Message**: `feat(learn): add educational fair use explainer for assignments and study`
+
+### Progression Summary
+Added the "Educational Fair Use for Assignments & Study" lesson (lesson-fair-use-study) to assets/data/lessons.json and learning_data.dart.
+Explains the four fair use factors (purpose, nature, amount, market effect) with a practical classroom rule of thumb.
+Includes the educational-use-only, not-legal-advice disclaimer.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [0a5b4b2] - 2026-12-31 12:23:00 IST
 
 - **Progression**: `88d3975` --> `52213cf` --> `0a5b4b2`
