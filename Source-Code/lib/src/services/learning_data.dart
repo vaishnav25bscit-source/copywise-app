@@ -179,6 +179,23 @@ const List<LearnLesson> kLearnLessons = [
     readTime: '3 min',
   ),
   LearnLesson(
+    id: 'lesson-fair-use-study',
+    title: 'Educational Fair Use for Assignments & Study',
+    category: 'Fair Use',
+    summary:
+        'A concise guide to quoting, summarizing, and analyzing copyrighted works responsibly in class.',
+    body:
+        'Educational fair use lets students quote or reference limited parts of copyrighted works for learning, research, criticism, or commentary — without replacing the original work.\n\n'
+        'The 4 quick factors to weigh:\n'
+        '1. Purpose: Non-profit study, critique, or adding your own analysis favors fair use.\n'
+        '2. Nature: Factual or published sources are generally easier to reference than unpublished creative works.\n'
+        '3. Amount: Use only the short excerpt, chart, or quote you truly need — never copy whole chapters.\n'
+        '4. Market effect: Your reuse should not hurt sales or act as a substitute for buying the original.\n\n'
+        "Quick rule of thumb: Always cite the source clearly, keep excerpts brief, and check your college's academic integrity policy. Educational use only, not legal advice.",
+    iconKey: 'shield',
+    readTime: '2 min',
+  ),
+  LearnLesson(
     id: 'lesson-placeholders',
     title: 'Using {{placeholder}} Templates',
     category: 'Templates',

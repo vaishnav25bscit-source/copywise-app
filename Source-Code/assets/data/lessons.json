@@ -54,6 +54,15 @@
     "readTime": "3 min"
   },
   {
+    "id": "lesson-fair-use-study",
+    "title": "Educational Fair Use for Assignments & Study",
+    "category": "Fair Use",
+    "summary": "A concise guide to quoting, summarizing, and analyzing copyrighted works responsibly in class.",
+    "body": "Educational fair use lets students quote or reference limited parts of copyrighted works for learning, research, criticism, or commentary — without replacing the original work.\n\nThe 4 quick factors to weigh:\n1. Purpose: Non-profit study, critique, or adding your own analysis favors fair use.\n2. Nature: Factual or published sources are generally easier to reference than unpublished creative works.\n3. Amount: Use only the short excerpt, chart, or quote you truly need — never copy whole chapters.\n4. Market effect: Your reuse should not hurt sales or act as a substitute for buying the original.\n\nQuick rule of thumb: Always cite the source clearly, keep excerpts brief, and check your college's academic integrity policy. Educational use only, not legal advice.",
+    "iconKey": "shield",
+    "readTime": "2 min"
+  },
+  {
     "id": "lesson-placeholders",
     "title": "Using {{placeholder}} Templates",
     "category": "Templates",
