@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [200faaf] - 2026-12-31 13:24:00 IST
+
+- **Progression**: `28697b8` --> `b603797` --> `200faaf`
+- **Old Commit Hash**: `28697b8`
+- **New Commit Hash**: `200faaf`
+- **Timestamp (IST)**: `2026-12-31 13:24:00 IST`
+- **Commit Message**: `ci(android): add GitHub Actions workflow to build and publish CopyWise APK`
+
+### Progression Summary
+Added .github/workflows/build-apk.yml to automatically build dist/copywise-1.0.0.apk on GitHub's ubuntu-latest runner with Java 17 and Flutter stable.
+Uploads the compiled APK as a downloadable workflow artifact and publishes it to the GitHub Releases page under tag v1.0.0-latest.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [28697b8] - 2026-12-31 13:03:00 IST
 
 - **Progression**: `193a2c2` --> `cd9b499` --> `28697b8`
