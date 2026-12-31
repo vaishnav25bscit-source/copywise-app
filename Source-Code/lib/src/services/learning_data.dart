@@ -106,6 +106,19 @@ class QuizQuestion {
 
 const List<LearnLesson> kLearnLessons = [
   LearnLesson(
+    id: 'lesson-copyright-basics',
+    title: 'Copyright Basics: Idea vs Expression',
+    category: 'Copyright',
+    summary:
+        'Learn what copyright protects, why ideas are free, and how student work is automatically protected.',
+    body:
+        'What copyright is: Copyright is a legal right that gives creators control over how their original works — such as essays, source code, drawings, slides, photos, and music — are copied, shared, or adapted.\n\n'
+        'Idea vs expression: Copyright never protects a raw idea, fact, concept, or math formula. It protects the specific expression you create — the exact words you write, the code you structure, or the design you draw. Two students can build apps around the same idea, as long as each creates original code and text.\n\n'
+        'Automatic protection for student work: In most countries, your original work is protected automatically the moment you fix it in a tangible or digital form (like saving a file or writing in a notebook). You do not need to publish it or add a © symbol for basic copyright to apply. Educational use only, not legal advice.',
+    iconKey: 'shield',
+    readTime: '3 min',
+  ),
+  LearnLesson(
     id: 'lesson-placeholders',
     title: 'Using {{placeholder}} Templates',
     category: 'Templates',
