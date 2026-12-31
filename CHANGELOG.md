@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [684b69c] - 2026-12-31 12:12:00 IST
+
+- **Progression**: `d3bfa2a` --> `1e79da9` --> `684b69c`
+- **Old Commit Hash**: `d3bfa2a`
+- **New Commit Hash**: `684b69c`
+- **Timestamp (IST)**: `2026-12-31 12:12:00 IST`
+- **Commit Message**: `feat(dashboard): add quick action buttons, 5-question quiz, checklist, and citation help`
+
+### Progression Summary
+Added a 5th copyright attribution question to assets/data/quiz.json and learning_data.dart for a full 5-question quiz.
+Added interactive Copyright & citation checklist modal sheet (checklist_sheet.dart) with completion count.
+Added Citation help modal sheet (citation_help_sheet.dart) with one-tap copy APA 7th, MLA 9th, and IEEE templates.
+Wired Resume lesson, Quick 5-Q quiz, Checklist, and Citation help one-tap buttons on HomeScreen and updated widget_test.dart.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [d3bfa2a] - 2026-12-31 12:08:00 IST
 
 - **Progression**: `78c3694` --> `933c393` --> `d3bfa2a`
