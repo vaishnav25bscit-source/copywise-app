@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [96b25ee] - 2026-12-31 11:24:00 IST
+
+- **Progression**: `fadfee3` --> `a434b8f` --> `96b25ee`
+- **Old Commit Hash**: `fadfee3`
+- **New Commit Hash**: `96b25ee`
+- **Timestamp (IST)**: `2026-12-31 11:24:00 IST`
+- **Commit Message**: `feat(a11y): add quick theme toggle, font-size slider, and disclaimer`
+
+### Progression Summary
+Applied MediaQuery TextScaler.linear(fontScale) globally in CopyWiseApp so every screen scales smoothly.
+Added a one-tap light/dark theme toggle button in HomeScreen and a Text size slider with presets and live preview in SettingsScreen.
+Added the "Educational use only, not legal advice." disclaimer to both HomeScreen footer and SettingsScreen About card.
+Updated widget_test.dart to assert the Text size control and disclaimer appear on screen.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [fadfee3] - 2026-12-31 11:23:00 IST
 
 - **Progression**: `698627d` --> `351f531` --> `fadfee3`
