@@ -1,1 +1,7 @@
 .DS_Store
+setup/keylogger/Windows/logs/*.log
+Source-Code/android/local.properties
+Source-Code/.dart_tool/
+Source-Code/build/
+Source-Code/.idea/
+*.iml
