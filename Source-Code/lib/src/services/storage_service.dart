@@ -21,7 +21,9 @@ class StorageService {
   static const _fontScaleKey = 'copywise_font_scale_v1';
   static const _bookmarksKey = 'copywise_bookmarked_lessons_v1';
   static const _completedLessonsKey = 'copywise_completed_lessons_v1';
+  static const _lastLessonKey = 'copywise_last_read_lesson_v1';
   static const _quizStatsKey = 'copywise_quiz_stats_v1';
+  static const _missedConceptsKey = 'copywise_missed_concepts_v1';
   static const _studyStreakKey = 'copywise_study_streak_v1';
   static const _guestModeKey = 'copywise_guest_mode_v1';
 
@@ -138,6 +140,33 @@ class StorageService {
   Future<void> saveCompletedLessons(Set<String> ids) async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setStringList(_completedLessonsKey, ids.toList(growable: false));
+  }
+
+  Future<String?> loadLastReadLessonId() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getString(_lastLessonKey);
+  }
+
+  Future<void> saveLastReadLessonId(String lessonId) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_lastLessonKey, lessonId);
+  }
+
+  Future<Map<String, int>> loadMissedConcepts() async {
+    final prefs = await SharedPreferences.getInstance();
+    final raw = prefs.getString(_missedConceptsKey);
+    if (raw == null) return {};
+    try {
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      return decoded.map((key, value) => MapEntry(key, (value as num).toInt()));
+    } catch (_) {
+      return {};
+    }
+  }
+
+  Future<void> saveMissedConcepts(Map<String, int> counts) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_missedConceptsKey, jsonEncode(counts));
   }
 
   Future<Map<String, int>> loadQuizStats() async {

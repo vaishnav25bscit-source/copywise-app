@@ -43,6 +43,8 @@ class CopyWiseController extends ChangeNotifier {
   List<CopyHistoryEntry> _history = [];
   Set<String> _bookmarkedLessonIds = {};
   Set<String> _completedLessonIds = {};
+  String? _lastReadLessonId;
+  Map<String, int> _missedConceptCounts = {};
   int _bestQuizScore = 0;
   int _lastQuizScore = 0;
   int _totalQuizScore = 0;
@@ -82,6 +84,39 @@ class CopyWiseController extends ChangeNotifier {
   SnippetCategory? get selectedCategory => _selectedCategory;
   Set<String> get bookmarkedLessonIds => Set.unmodifiable(_bookmarkedLessonIds);
   Set<String> get completedLessonIds => Set.unmodifiable(_completedLessonIds);
+
+  LearnLesson? get lastReadLesson {
+    if (_lessons.isEmpty) return null;
+    if (_lastReadLessonId != null) {
+      for (final lesson in _lessons) {
+        if (lesson.id == _lastReadLessonId) return lesson;
+      }
+    }
+    return null;
+  }
+
+  QuizQuestion? get topMissedQuizQuestion {
+    if (_missedConceptCounts.isEmpty || _quizQuestions.isEmpty) return null;
+    String? topId;
+    var topCount = 0;
+    _missedConceptCounts.forEach((id, count) {
+      if (count > topCount) {
+        topId = id;
+        topCount = count;
+      }
+    });
+    if (topId == null) return null;
+    for (final q in _quizQuestions) {
+      if (q.id == topId) return q;
+    }
+    return null;
+  }
+
+  int get topMissedCount {
+    final top = topMissedQuizQuestion;
+    if (top == null) return 0;
+    return _missedConceptCounts[top.id] ?? 0;
+  }
 
   String get studentDisplayName {
     final accountName = _activeAccount?.displayName.trim() ?? '';
@@ -158,6 +193,8 @@ class CopyWiseController extends ChangeNotifier {
     _history = await _storage.loadHistory();
     _bookmarkedLessonIds = await _storage.loadBookmarkedLessons();
     _completedLessonIds = await _storage.loadCompletedLessons();
+    _lastReadLessonId = await _storage.loadLastReadLessonId();
+    _missedConceptCounts = await _storage.loadMissedConcepts();
     final quizStats = await _storage.loadQuizStats();
     _bestQuizScore = quizStats['bestScore'] ?? 0;
     _lastQuizScore = quizStats['lastScore'] ?? 0;
@@ -340,12 +377,29 @@ class CopyWiseController extends ChangeNotifier {
   bool isLessonCompleted(String lessonId) =>
       _completedLessonIds.contains(lessonId);
 
+  Future<void> markLessonRead(String lessonId) async {
+    if (_lastReadLessonId == lessonId) return;
+    _lastReadLessonId = lessonId;
+    notifyListeners();
+    await _storage.saveLastReadLessonId(lessonId);
+  }
+
+  Future<void> recordMissedQuizQuestion(String questionId) async {
+    final next = Map<String, int>.from(_missedConceptCounts);
+    next[questionId] = (next[questionId] ?? 0) + 1;
+    _missedConceptCounts = next;
+    notifyListeners();
+    await _storage.saveMissedConcepts(_missedConceptCounts);
+  }
+
   Future<void> toggleLessonCompleted(String lessonId) async {
     final next = Set<String>.from(_completedLessonIds);
     final added = next.add(lessonId);
     if (!added) {
       next.remove(lessonId);
     } else {
+      _lastReadLessonId = lessonId;
+      await _storage.saveLastReadLessonId(lessonId);
       await _bumpStudyStreak();
     }
     _completedLessonIds = next;

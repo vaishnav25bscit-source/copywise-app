@@ -24,6 +24,9 @@ void main() {
     expect(find.text('Quick 5-Q quiz'), findsOneWidget);
     expect(find.text('Checklist'), findsOneWidget);
     expect(find.text('Citation help'), findsOneWidget);
+    expect(find.text('Study insights'), findsOneWidget);
+    expect(find.text('Last read chapter'), findsOneWidget);
+    expect(find.text('Top missed quiz concept'), findsOneWidget);
     expect(find.text('Search snippets, lessons, or bookmarks...'), findsOneWidget);
     expect(find.text('Educational use only, not legal advice.'), findsOneWidget);
 

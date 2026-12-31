@@ -273,6 +273,52 @@ class HomeScreen extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 18),
+          Card(
+            margin: EdgeInsets.zero,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
+                  child: Text(
+                    'Study insights',
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.w800,
+                        ),
+                  ),
+                ),
+                ListTile(
+                  dense: true,
+                  leading: Icon(Icons.auto_stories_outlined, color: colors.primary),
+                  title: const Text('Last read chapter'),
+                  subtitle: Text(
+                    controller.lastReadLesson != null
+                        ? '${controller.lastReadLesson!.title} (${controller.lastReadLesson!.category})'
+                        : 'Open a lesson in Learn to track your spot',
+                  ),
+                  onTap: onResumeLastLesson,
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  dense: true,
+                  leading: Icon(
+                    Icons.lightbulb_outline,
+                    color: controller.topMissedQuizQuestion != null
+                        ? colors.error
+                        : const Color(0xFF10B981),
+                  ),
+                  title: const Text('Top missed quiz concept'),
+                  subtitle: Text(
+                    controller.topMissedQuizQuestion != null
+                        ? '${controller.topMissedQuizQuestion!.question} (${controller.topMissedCount} missed)'
+                        : 'No missed concepts yet — take the quick quiz!',
+                  ),
+                  onTap: onStartQuickQuiz,
+                ),
+              ],
+            ),
+          ),
           const SizedBox(height: 24),
           Row(
             children: [

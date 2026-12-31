@@ -27,7 +27,12 @@ class _QuizScreenState extends State<QuizScreen> {
   }
 
   void _selectAnswer(String questionId, int optionIndex) {
+    final question = _questions.firstWhere((q) => q.id == questionId);
+    final isFirstAttemptForQuestion = !_answers.containsKey(questionId);
     setState(() => _answers[questionId] = optionIndex);
+    if (isFirstAttemptForQuestion && optionIndex != question.correctIndex) {
+      widget.controller.recordMissedQuizQuestion(questionId);
+    }
     if (!_recordedRun && _answers.length == _questions.length && _questions.isNotEmpty) {
       _recordedRun = true;
       widget.controller.recordQuizResult(_score);

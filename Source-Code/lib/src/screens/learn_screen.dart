@@ -43,8 +43,11 @@ class LearnScreen extends StatelessWidget {
 
         return Card(
           margin: EdgeInsets.zero,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(20),
+            onTap: () => controller.markLessonRead(lesson.id),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -117,6 +120,7 @@ class LearnScreen extends StatelessWidget {
                   ),
                 ),
               ],
+            ),
             ),
           ),
         );
