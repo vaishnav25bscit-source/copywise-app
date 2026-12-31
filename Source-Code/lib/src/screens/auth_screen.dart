@@ -282,10 +282,32 @@ class _AuthScreenState extends State<AuthScreen> {
                                 ),
                               ),
                             ),
-                            const SizedBox(height: 8),
-                            TextButton(
-                              onPressed: () => Navigator.of(context).pop(false),
-                              child: const Text('Continue as guest'),
+                            const SizedBox(height: 10),
+                            OutlinedButton.icon(
+                              onPressed: _submitting
+                                  ? null
+                                  : () async {
+                                      await widget.controller.continueAsGuest();
+                                      if (!mounted) return;
+                                      if (widget.onAuthenticated != null) {
+                                        widget.onAuthenticated!();
+                                      } else {
+                                        Navigator.of(context).pop(true);
+                                      }
+                                    },
+                              icon: const Icon(Icons.explore_outlined),
+                              label: const Padding(
+                                padding: EdgeInsets.symmetric(vertical: 10),
+                                child: Text('Continue as guest'),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              'Explore lessons, quiz, reference, and bookmarks without creating an account.',
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    color: colors.onSurfaceVariant,
+                                  ),
                             ),
                           ],
                         ),

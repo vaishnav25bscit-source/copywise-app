@@ -122,17 +122,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   leading: Icon(
                     controller.activeAccount != null
                         ? Icons.verified_outlined
-                        : Icons.login_rounded,
+                        : controller.isGuestMode
+                            ? Icons.explore_outlined
+                            : Icons.login_rounded,
                   ),
                   title: Text(
                     controller.activeAccount != null
                         ? 'Signed in as ${controller.activeAccount!.email}'
-                        : 'Offline login & sign-up',
+                        : controller.isGuestMode
+                            ? 'Browsing as Guest'
+                            : 'Offline login & sign-up',
                   ),
                   subtitle: Text(
                     controller.activeAccount != null
                         ? 'Local session stored on device'
-                        : 'Create a local account with email & password',
+                        : controller.isGuestMode
+                            ? 'Exploring without an account — local progress is still saved'
+                            : 'Create a local account or continue as guest',
                   ),
                   trailing: controller.activeAccount != null
                       ? TextButton(
@@ -147,7 +153,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                               ),
                             );
                           },
-                          child: const Text('Log in'),
+                          child: Text(controller.isGuestMode ? 'Sign in' : 'Log in'),
                         ),
                 ),
               ],

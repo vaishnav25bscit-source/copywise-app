@@ -21,6 +21,7 @@ class StorageService {
   static const _fontScaleKey = 'copywise_font_scale_v1';
   static const _bookmarksKey = 'copywise_bookmarked_lessons_v1';
   static const _quizStatsKey = 'copywise_quiz_stats_v1';
+  static const _guestModeKey = 'copywise_guest_mode_v1';
 
   Future<UserProfile> loadUserProfile() async {
     final prefs = await SharedPreferences.getInstance();
@@ -159,5 +160,15 @@ class StorageService {
         'attempts': attempts,
       }),
     );
+  }
+
+  Future<bool> loadGuestMode() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(_guestModeKey) ?? false;
+  }
+
+  Future<void> saveGuestMode(bool isGuest) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(_guestModeKey, isGuest);
   }
 }

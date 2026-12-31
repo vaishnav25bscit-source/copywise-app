@@ -34,6 +34,7 @@ class CopyWiseController extends ChangeNotifier {
   final AuthService _authService;
 
   LocalAccount? _activeAccount;
+  bool _isGuestMode = false;
   UserProfile _userProfile = UserProfile.defaults();
   List<LearnLesson> _lessons = kLearnLessons;
   List<QuizQuestion> _quizQuestions = kQuizQuestions;
@@ -52,6 +53,7 @@ class CopyWiseController extends ChangeNotifier {
 
   bool get isLoaded => _isLoaded;
   LocalAccount? get activeAccount => _activeAccount;
+  bool get isGuestMode => _isGuestMode && _activeAccount == null;
   UserProfile get userProfile => _userProfile;
   List<LearnLesson> get lessons => List.unmodifiable(_lessons);
   List<QuizQuestion> get quizQuestions => List.unmodifiable(_quizQuestions);
@@ -100,6 +102,7 @@ class CopyWiseController extends ChangeNotifier {
 
   Future<void> load() async {
     _activeAccount = await _authService.loadActiveAccount();
+    _isGuestMode = await _storage.loadGuestMode();
     _userProfile = await _storage.loadUserProfile();
     _lessons = await _jsonStore.loadLessons();
     _quizQuestions = await _jsonStore.loadQuizQuestions();
@@ -128,10 +131,12 @@ class CopyWiseController extends ChangeNotifier {
     );
     if (result.isSuccess && result.account != null) {
       _activeAccount = result.account;
+      _isGuestMode = false;
       _userProfile = _userProfile.copyWith(
         displayName: result.account!.displayName,
         updatedAt: DateTime.now(),
       );
+      await _storage.saveGuestMode(false);
       await _storage.saveUserProfile(_userProfile);
       notifyListeners();
     }
@@ -145,14 +150,26 @@ class CopyWiseController extends ChangeNotifier {
     final result = await _authService.signIn(email: email, password: password);
     if (result.isSuccess && result.account != null) {
       _activeAccount = result.account;
+      _isGuestMode = false;
+      await _storage.saveGuestMode(false);
       notifyListeners();
     }
     return result;
   }
 
+  Future<void> continueAsGuest() async {
+    await _authService.signOut();
+    _activeAccount = null;
+    _isGuestMode = true;
+    await _storage.saveGuestMode(true);
+    notifyListeners();
+  }
+
   Future<void> signOut() async {
     await _authService.signOut();
     _activeAccount = null;
+    _isGuestMode = false;
+    await _storage.saveGuestMode(false);
     notifyListeners();
   }
 
