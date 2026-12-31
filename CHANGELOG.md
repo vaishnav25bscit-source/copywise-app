@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0280114] - 2026-12-31 12:47:00 IST
+
+- **Progression**: `a8109c8` --> `ac90174` --> `0280114`
+- **Old Commit Hash**: `a8109c8`
+- **New Commit Hash**: `0280114`
+- **Timestamp (IST)**: `2026-12-31 12:47:00 IST`
+- **Commit Message**: `feat(learn): make legal terms tappable for plain-English definition popups`
+
+### Progression Summary
+Created GlossaryText widget (glossary_text.dart) with 16 plain-English copyright & licensing term definitions.
+Highlighted matching legal terms inside LearnScreen lesson bodies with primary color and subtle underline.
+Tapping any highlighted term opens an AlertDialog popup with its definition and the educational-use-only disclaimer.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [a8109c8] - 2026-12-31 12:41:00 IST
 
 - **Progression**: `6b97364` --> `c37d79f` --> `a8109c8`
