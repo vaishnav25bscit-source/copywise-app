@@ -593,15 +593,127 @@ class CopyWiseController extends ChangeNotifier {
       'userProfile': _userProfile.toMap(),
       'lessons': _lessons.map((l) => l.toMap()).toList(),
       'bookmarkedLessonIds': _bookmarkedLessonIds.toList(),
+      'completedLessonIds': _completedLessonIds.toList(),
+      'lastReadLessonId': _lastReadLessonId,
+      'missedConceptCounts': _missedConceptCounts,
+      'checkedChecklistIds': _checkedChecklistIds.toList(),
+      'studyStreakDays': _studyStreakDays,
+      'lastStudyDate': _lastStudyDate,
       'examples': _snippets.map((s) => s.toMap()).toList(),
       'quiz': {
         'bestScore': _bestQuizScore,
         'lastScore': _lastQuizScore,
+        'totalScore': _totalQuizScore,
         'attempts': _quizAttempts,
         'questions': _quizQuestions.map((q) => q.toMap()).toList(),
       },
       'history': _history.map((h) => h.toMap()).toList(),
     });
+  }
+
+  /// Imports a previously exported local JSON backup. Returns null on success,
+  /// or an error message if the JSON is invalid.
+  Future<String?> importBackupFromJson(String rawJson) async {
+    try {
+      final decoded = jsonDecode(rawJson.trim());
+      if (decoded is! Map<String, dynamic>) {
+        return 'Backup JSON must be an object exported by CopyWise.';
+      }
+
+      if (decoded['userProfile'] is Map<String, dynamic>) {
+        _userProfile = UserProfile.fromMap(decoded['userProfile'] as Map<String, dynamic>);
+        await _storage.saveUserProfile(_userProfile);
+      }
+
+      if (decoded['examples'] is List) {
+        final imported = <Snippet>[];
+        for (final item in decoded['examples'] as List) {
+          if (item is Map<String, dynamic>) {
+            imported.add(Snippet.fromMap(item));
+          }
+        }
+        _snippets = imported;
+        await _storage.saveSnippets(_snippets);
+      }
+
+      if (decoded['bookmarkedLessonIds'] is List) {
+        _bookmarkedLessonIds = (decoded['bookmarkedLessonIds'] as List)
+            .map((e) => e.toString())
+            .toSet();
+        await _storage.saveBookmarkedLessons(_bookmarkedLessonIds);
+      }
+
+      if (decoded['completedLessonIds'] is List) {
+        _completedLessonIds = (decoded['completedLessonIds'] as List)
+            .map((e) => e.toString())
+            .toSet();
+        await _storage.saveCompletedLessons(_completedLessonIds);
+      }
+
+      if (decoded['checkedChecklistIds'] is List) {
+        _checkedChecklistIds = (decoded['checkedChecklistIds'] as List)
+            .map((e) => e.toString())
+            .toSet();
+        await _storage.saveChecklistItems(_checkedChecklistIds);
+      }
+
+      if (decoded['quiz'] is Map<String, dynamic>) {
+        final quizMap = decoded['quiz'] as Map<String, dynamic>;
+        _bestQuizScore = (quizMap['bestScore'] as num?)?.toInt() ?? _bestQuizScore;
+        _lastQuizScore = (quizMap['lastScore'] as num?)?.toInt() ?? _lastQuizScore;
+        _totalQuizScore = (quizMap['totalScore'] as num?)?.toInt() ?? _totalQuizScore;
+        _quizAttempts = (quizMap['attempts'] as num?)?.toInt() ?? _quizAttempts;
+        await _storage.saveQuizStats(
+          bestScore: _bestQuizScore,
+          lastScore: _lastQuizScore,
+          totalScore: _totalQuizScore,
+          attempts: _quizAttempts,
+        );
+      }
+
+      if (decoded['missedConceptCounts'] is Map<String, dynamic>) {
+        _missedConceptCounts = (decoded['missedConceptCounts'] as Map<String, dynamic>)
+            .map((k, v) => MapEntry(k, (v as num).toInt()));
+        await _storage.saveMissedConcepts(_missedConceptCounts);
+      }
+
+      if (decoded['lastReadLessonId'] is String) {
+        _lastReadLessonId = decoded['lastReadLessonId'] as String;
+        await _storage.saveLastReadLessonId(_lastReadLessonId!);
+      }
+
+      notifyListeners();
+      return null;
+    } catch (_) {
+      return 'Could not parse JSON. Paste a valid CopyWise backup.';
+    }
+  }
+
+  Future<void> resetCurrentProfileProgress() async {
+    _bookmarkedLessonIds = {};
+    _completedLessonIds = {};
+    _checkedChecklistIds = {};
+    _lastReadLessonId = null;
+    _missedConceptCounts = {};
+    _bestQuizScore = 0;
+    _lastQuizScore = 0;
+    _totalQuizScore = 0;
+    _quizAttempts = 0;
+    _studyStreakDays = 0;
+    _lastStudyDate = '';
+
+    await _storage.saveBookmarkedLessons(_bookmarkedLessonIds);
+    await _storage.saveCompletedLessons(_completedLessonIds);
+    await _storage.saveChecklistItems(_checkedChecklistIds);
+    await _storage.saveMissedConcepts(_missedConceptCounts);
+    await _storage.saveQuizStats(
+      bestScore: 0,
+      lastScore: 0,
+      totalScore: 0,
+      attempts: 0,
+    );
+    await _storage.saveStudyStreak(days: 0, lastStudyDate: '');
+    notifyListeners();
   }
 
   Future<void> _recordHistory({

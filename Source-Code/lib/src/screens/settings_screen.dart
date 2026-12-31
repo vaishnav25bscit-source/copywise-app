@@ -79,6 +79,104 @@ class _SettingsScreenState extends State<SettingsScreen> {
     goalController.dispose();
   }
 
+  Future<void> _importJsonBackup() async {
+    final jsonController = TextEditingController();
+    String? error;
+
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (dialogContext, setDialogState) => AlertDialog(
+          title: const Text('Import JSON backup'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
+                controller: jsonController,
+                minLines: 5,
+                maxLines: 9,
+                decoration: InputDecoration(
+                  hintText: 'Paste exported CopyWise JSON here...',
+                  errorText: error,
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () async {
+                final err = await widget.controller
+                    .importBackupFromJson(jsonController.text);
+                if (!dialogContext.mounted) return;
+                if (err != null) {
+                  setDialogState(() => error = err);
+                  return;
+                }
+                Navigator.of(dialogContext).pop();
+                if (mounted) {
+                  ScaffoldMessenger.of(context)
+                    ..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      const SnackBar(
+                        content: Text('Imported local JSON backup'),
+                        behavior: SnackBarBehavior.floating,
+                      ),
+                    );
+                }
+              },
+              child: const Text('Import'),
+            ),
+          ],
+        ),
+      ),
+    );
+    jsonController.dispose();
+  }
+
+  Future<void> _confirmResetProgress() async {
+    final name = widget.controller.studentDisplayName;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Reset progress?'),
+        content: Text(
+          'Clear completed lessons, quiz scores, streak, checklist checks, and bookmarks for "$name"? Your saved snippets and accounts will stay.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+              foregroundColor: Theme.of(dialogContext).colorScheme.onError,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Reset progress'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    await widget.controller.resetCurrentProfileProgress();
+    if (mounted) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(
+            content: Text('Progress reset for "$name"'),
+            behavior: SnackBarBehavior.floating,
+          ),
+        );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
@@ -339,6 +437,25 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     'Copies profile, lessons, examples, quiz stats & history',
                   ),
                   onTap: widget.onExportJson,
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: const Icon(Icons.upload_outlined),
+                  title: const Text('Import JSON backup'),
+                  subtitle: const Text('Restore saved data by pasting local JSON'),
+                  onTap: _importJsonBackup,
+                ),
+                const Divider(height: 1),
+                ListTile(
+                  leading: Icon(Icons.restart_alt_rounded, color: colors.error),
+                  title: Text(
+                    'Reset profile progress',
+                    style: TextStyle(color: colors.error),
+                  ),
+                  subtitle: Text(
+                    'Resets lessons, quiz scores, streak & bookmarks for ${controller.studentDisplayName}',
+                  ),
+                  onTap: _confirmResetProgress,
                 ),
                 const Divider(height: 1),
                 ListTile(
