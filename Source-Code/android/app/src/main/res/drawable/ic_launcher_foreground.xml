@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clean stylized C + document shield emblem for CopyWise -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,22L30,31v21c0,16.5 10.2,31.9 24,36 13.8,-4.1 24,-19.5 24,-36V31L54,22z" />
+    <path
+        android:fillColor="#3B5BDB"
+        android:pathData="M54,30L37,36.5v15.5c0,11.6 7.2,22.4 17,25.5 9.8,-3.1 17,-13.9 17,-25.5V36.5L54,30z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M61,46.5c-1.8,-1.6 -4.1,-2.5 -6.6,-2.5 -5.8,0 -10.4,4.5 -10.4,10.2s4.6,10.2 10.4,10.2c2.5,0 4.8,-0.9 6.6,-2.5l3.2,3.4c-2.6,2.4 -6.1,3.9 -9.8,3.9 -8.3,0 -15,-6.6 -15,-15s6.7,-15 15,-15c3.7,0 7.2,1.5 9.8,3.9L61,46.5z" />
+</vector>

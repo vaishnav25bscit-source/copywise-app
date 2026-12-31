@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="copywise_primary">#3B5BDB</color>
+    <color name="copywise_primary_dark">#2742A8</color>
+    <color name="copywise_surface_light">#F6F7FB</color>
+    <color name="copywise_surface_dark">#0E1117</color>
+</resources>
