@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9447667] - 2026-12-31 11:41:00 IST
+
+- **Progression**: `926f7dd` --> `a1bb33a` --> `9447667`
+- **Old Commit Hash**: `926f7dd`
+- **New Commit Hash**: `9447667`
+- **Timestamp (IST)**: `2026-12-31 11:41:00 IST`
+- **Commit Message**: `feat(json): bundle local JSON datasets and add LocalJsonStore`
+
+### Progression Summary
+Added bundled local JSON files under Source-Code/assets/data/: user_profile.json, lessons.json, examples.json, and quiz.json.
+Registered all four JSON assets in pubspec.yaml for fully offline loading with no external APIs.
+Added UserProfile model and JSON serialization methods on LearnLesson and QuizQuestion (with iconKey mapping).
+Created LocalJsonStore to load all bundled JSON datasets via rootBundle with graceful offline fallbacks.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [926f7dd] - 2026-12-31 11:27:00 IST
 
 - **Progression**: `1472f44` --> `2c3ea29` --> `926f7dd`
