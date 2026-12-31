@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8cb1d2d] - 2026-12-31 12:18:00 IST
+
+- **Progression**: `329f7d0` --> `f819d76` --> `8cb1d2d`
+- **Old Commit Hash**: `329f7d0`
+- **New Commit Hash**: `8cb1d2d`
+- **Timestamp (IST)**: `2026-12-31 12:18:00 IST`
+- **Commit Message**: `feat(learn): add chapter on copyright basics, idea vs expression, and student work`
+
+### Progression Summary
+Added the "Copyright Basics: Idea vs Expression" chapter (lesson-copyright-basics) to both assets/data/lessons.json and learning_data.dart.
+Covers what copyright is, the idea vs expression distinction, and automatic protection for student work once fixed in tangible/digital form.
+Includes the educational-use-only, not-legal-advice disclaimer directly inside the chapter body.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [329f7d0] - 2026-12-31 12:16:00 IST
 
 - **Progression**: `684b69c` --> `8616fc8` --> `329f7d0`
