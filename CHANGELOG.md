@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [454753e] - 2026-12-31 14:26:00 IST
+
+- **Progression**: `5e8e460` --> `956aa8a` --> `454753e`
+- **Old Commit Hash**: `5e8e460`
+- **New Commit Hash**: `454753e`
+- **Timestamp (IST)**: `2026-12-31 14:26:00 IST`
+- **Commit Message**: `feat(preview): add standalone offline CopyWise HTML app preview in dist/`
+
+### Progression Summary
+Added dist/copywise-app.html, a zero-dependency standalone interactive preview of CopyWise that opens directly in any desktop or Android browser without Flutter.
+Includes all 5 bottom tabs, light/dark toggle, font-size slider, tappable glossary terms, MCQ/Scenario quiz with Review missed, comparison tables, 10 tagged examples, pre-submission checklist, citation formatter, JSON export, and disclaimer.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [5e8e460] - 2026-12-31 13:28:00 IST
 
 - **Progression**: `200faaf` --> `d3d0b89` --> `5e8e460`
