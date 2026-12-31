@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7fe6ea8] - 2026-12-31 12:03:00 IST
+
+- **Progression**: `5779c62` --> `2407a88` --> `7fe6ea8`
+- **Old Commit Hash**: `5779c62`
+- **New Commit Hash**: `7fe6ea8`
+- **Timestamp (IST)**: `2026-12-31 12:03:00 IST`
+- **Commit Message**: `feat(auth): persist login session, add sign out and profile switcher in settings`
+
+### Progression Summary
+Added switchAccount() in AuthService and CopyWiseController so saved local profiles stay persisted across app restarts.
+Updated signIn() and switchAccount() to sync the active account's display name to UserProfile and clear guest mode.
+Added a Sign out button, Switch profile list with active indicator, and Add another local account row in SettingsScreen.
+Added unit test in snippet_model_test.dart covering session persistence across restarts, profile switching, and sign out.
+
+### Keylogger Report
+Local keylogger logs are ignored via .gitignore so raw session logs are never pushed to GitHub.
+No keylogger log content was read or fabricated for this checkpoint.
+
+---
+
 ## [5779c62] - 2026-12-31 11:56:00 IST
 
 - **Progression**: `2a205d0` --> `f3b44bb` --> `5779c62`
